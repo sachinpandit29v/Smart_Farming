@@ -1,4 +1,4 @@
-# Smart Agriculture Farming
+# Smart_Farming
 
 A Django web application for crop recommendations, fertilizer recommendations,
 leaf-disease prediction, and administration of users and uploaded datasets.
