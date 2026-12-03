@@ -1,0 +1,93 @@
+{% extends "user/base_user.html" %} {% load static %} {% block title %}About Us
+- Smart Agriculture Farming{% endblock %} {% block extra_head %}{% endblock %}
+{% block page_messages %}{% endblock %} {% block content %}
+
+<!-- About Start -->
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <!-- Image Column -->
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+        <div
+          class="position-relative overflow-hidden rounded-4 shadow-sm"
+          style="min-height: 400px"
+        >
+          <!-- Using w-100 h-100 to ensure the image fills the box perfectly -->
+          <img
+            class="w-100 h-100 position-absolute object-fit-cover"
+            src="{% static 'user/img/ind.jpg' %}"
+            alt="Farming"
+            style="top: 0; left: 0"
+          />
+        </div>
+      </div>
+
+      <!-- Text Column -->
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+        <div class="h-100">
+          <div
+            class="d-inline-block rounded-pill bg-success bg-opacity-10 text-success py-2 px-3 mb-3 fw-semibold"
+          >
+            About Us
+          </div>
+          <h1 class="display-6 mb-4 fw-bold text-dark">
+            We Help Farmers Optimize Crop Production!
+          </h1>
+
+          <!-- Highlight Box -->
+          <div
+            class="bg-white border-start border-4 border-success rounded-3 shadow-sm p-4 mb-4"
+          >
+            <p class="text-muted mb-3 fst-italic">
+              "In today’s dynamic agricultural landscape, selecting the right
+              crops and managing soil health are crucial for maximizing yield
+              and profitability. Our platform harnesses advanced technology to
+              provide farmers with insights that predict the best crops to
+              plant, recommend suitable fertilizers, and identify potential
+              diseases."
+            </p>
+            <span class="text-success fw-bold">— Founder</span>
+          </div>
+
+          <p class="mb-5 text-muted fs-5">
+            "Our website offers comprehensive tools and strategies to help
+            farmers enhance their productivity. Explore our data-driven
+            solutions designed to optimize crop selection, improve soil health,
+            and ensure robust disease management for sustainable farming
+            success."
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="d-flex flex-wrap gap-3">
+            <a
+              class="btn btn-success btn-lg rounded-pill px-4 shadow-sm"
+              href="#"
+            >
+              Learn More
+              <i class="fa fa-arrow-right ms-2"></i>
+            </a>
+            <a
+              class="btn btn-outline-success btn-lg rounded-pill px-4"
+              href="{% url 'user_contact' %}"
+            >
+              Contact Us
+              <i class="fa fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- About End -->
+
+<!-- Back to Top -->
+<a
+  href="#"
+  class="btn btn-success btn-lg rounded-circle shadow position-fixed bottom-0 end-0 m-4"
+  style="z-index: 1000"
+  aria-label="Back to top"
+>
+  <i class="bi bi-arrow-up"></i>
+</a>
+{% endblock %} {% block extra_scripts %}{% endblock %}

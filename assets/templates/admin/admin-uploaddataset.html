@@ -1,0 +1,42 @@
+{% extends "admin/base_admin.html" %} {% block title %}Upload Dataset | Smart
+Agriculture{% endblock %} {% block page_content %}
+<div class="main-content">
+  <div class="container-fluid py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div class="card bg-dark text-white shadow">
+          <div class="card-body text-center p-4">
+            <h2 class="h4 text-white mb-4">Upload Dataset</h2>
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="custom-file mb-3 text-left">
+                <input
+                  type="file"
+                  name="data_file"
+                  class="custom-file-input"
+                  id="customFile"
+                  onchange="
+                    document.getElementById('fileName').textContent = this
+                      .files[0]
+                      ? this.files[0].name
+                      : 'Choose file'
+                  "
+                />
+                <label
+                  class="custom-file-label text-dark"
+                  for="customFile"
+                  id="fileName"
+                  >Choose file</label
+                >
+              </div>
+              <button type="submit" class="btn btn-light btn-block">
+                Upload
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

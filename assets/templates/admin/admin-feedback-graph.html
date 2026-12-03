@@ -1,0 +1,60 @@
+{% extends "admin/base_admin.html" %} {% block title %}Feedback Graph | Smart
+Agriculture{% endblock %} {% block page_content %}
+<div class="main-content">
+  <div class="container-fluid py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="text-center h5 font-weight-bold mb-2">
+              Sentiment Graph
+            </h2>
+            <h3 class="text-center h6 text-muted mb-4">
+              Feedback Graph Analysis
+            </h3>
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+            <div style="position: relative; height: 400px; width: 100%">
+              <canvas id="feedbackChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const feedbackData = {
+    labels: ['Very Positive', 'Positive', 'Neutral', 'Negative', 'Very Negative'],
+    datasets: [{
+      label: 'Feedback',
+      data: [{{vp}}, {{p}}, {{ne}}, {{n}}, {{vn}}],
+      backgroundColor: [
+        'rgba(240, 128, 128, 1)',
+        'rgba(144, 238, 144, 0.8)',
+        'rgba(255, 255, 224, 0.6)',
+        'rgba(173, 216, 230, 1)',
+        'rgba(255, 192, 203, 0.8)'
+      ],
+      borderColor: [
+        'rgba(173, 216, 230, 1)',
+        'rgba(144, 238, 144, 0.6)',
+        'rgba(255, 255, 224, 0.2)',
+        'rgba(255, 192, 203, 0.6)',
+        'rgba(240, 128, 128, 1)'
+      ],
+      borderWidth: 1
+    }]
+  };
+
+  new Chart(document.getElementById('feedbackChart'), {
+    type: 'bar',
+    data: feedbackData,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+</script>
+{% endblock %}

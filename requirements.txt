@@ -1,0 +1,9 @@
+Django==4.2
+mysqlclient==2.3.2
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+opencv-python==5.1.0.95
+tensorflow==2.21.0
+vaderSentiment==3.3.2
+python-dotenv==1.1.1

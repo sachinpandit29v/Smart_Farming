@@ -1,0 +1,49 @@
+{% extends "admin/base_admin.html" %} {% block title %}YOLOv4 Algorithm | Smart
+Agriculture{% endblock %} {% block page_content %}
+<div class="main-content">
+  <div class="container-fluid py-4">
+    <h2 class="text-center h4 font-weight-bold mb-4">
+      YOLOv4 Algorithm for Disease Detection
+    </h2>
+
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-6 text-center">
+        <a href="{% url 'YOLOv4_btn' %}" class="btn btn-dark"
+          >Run Disease Detection Algorithm</a
+        >
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="card">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="bg-dark text-white">
+                  <tr>
+                    <th>Name of Algorithm</th>
+                    <th>Accuracy</th>
+                    <th>Validation Accuracy</th>
+                    <th>Loss</th>
+                    <th>Validation loss</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{ a.Name }}</td>
+                    <td>{{ a.Accuracy }}</td>
+                    <td>{{ a.Validation_Accuracy }}</td>
+                    <td>{{ a.Loss }}</td>
+                    <td>{{ a.Validation_Loss }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

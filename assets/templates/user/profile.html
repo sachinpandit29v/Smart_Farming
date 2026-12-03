@@ -1,0 +1,121 @@
+{% extends "user/base_user.html" %}
+{% load static %}
+{% block title %}My Profile - Smart Agriculture Farming{% endblock %}
+{% block extra_head %}{% endblock %}
+{% block page_messages %}
+{% if messages %}
+<div class="container pt-3">
+  {% for message in messages %}
+  <div class="alert {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-danger{% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}alert-success{% else %}alert-warning{% endif %} mb-2" role="alert">
+    {{ message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+{% block content %}
+<h1 class="page-title animated slideInDown">
+  My Profile
+</h1>
+
+<div class="container-xxl py-5">
+  <div class="container">
+    <form method="POST" enctype="multipart/form-data" class="auth-form">
+      {% csrf_token %}
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5 text-center h-100">
+            <h3 class="fw-bold mb-4">Profile Photo</h3>
+            {% if i.user_image %}
+            <img
+              src="{{ i.user_image.url }}"
+              alt="Your profile"
+              class="rounded-circle img-fluid mb-4"
+              style="width: 180px; height: 180px; object-fit: cover"
+            />
+            {% else %}
+            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-4" style="width: 180px; height: 180px">
+              <i class="bi bi-person-fill text-success" style="font-size: 5rem"></i>
+            </div>
+            {% endif %}
+            <label for="profile-image" class="form-label fw-semibold text-muted d-block text-start">
+              Change Image
+            </label>
+            <input
+              type="file"
+              id="profile-image"
+              name="image"
+              class="form-control fs-6 bg-light border-0"
+              accept="image/*"
+            />
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5">
+            <div class="mb-4">
+              <h3 class="fw-bold mb-1">Account Details</h3>
+              <p class="text-muted mb-0">Update your contact information and profile.</p>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="full_name" class="form-label fw-semibold text-muted">Username</label>
+                <input
+                  type="text"
+                  id="full_name"
+                  name="full_name"
+                  class="form-control form-control-lg bg-light border-0"
+                  placeholder="Your username"
+                  value="{{ i.user_username }}"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="email_address" class="form-label fw-semibold text-muted">Email Address</label>
+                <input
+                  type="email"
+                  id="email_address"
+                  name="email_address"
+                  class="form-control form-control-lg bg-light border-0"
+                  placeholder="name@example.com"
+                  value="{{ i.user_email }}"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="contact_number" class="form-label fw-semibold text-muted">Contact Number</label>
+                <input
+                  type="tel"
+                  id="contact_number"
+                  name="contact_number"
+                  class="form-control form-control-lg bg-light border-0"
+                  placeholder="Your phone number"
+                  value="{{ i.user_contact }}"
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="password" class="form-label fw-semibold text-muted">New Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control form-control-lg bg-light border-0"
+                  placeholder="Leave blank to keep current password"
+                  autocomplete="new-password"
+                />
+              </div>
+              <div class="col-12 pt-2">
+                <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">
+                  Save Profile <i class="bi bi-check2-circle ms-2"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "user/base_user.html" %}
+{% load static %}
+{% block title %}Feedback - Smart Agriculture Farming{% endblock %}
+{% block extra_head %}
+<style>
+  .feedback-rating {
+    direction: rtl;
+    text-align: center;
+  }
+
+  .feedback-rating input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .feedback-rating label {
+    display: inline-block;
+    padding: 0.25rem;
+    color: #adb5bd;
+    cursor: pointer;
+    font-size: 2.25rem;
+    line-height: 1;
+  }
+
+  .feedback-rating input:checked ~ label,
+  .feedback-rating label:hover,
+  .feedback-rating label:hover ~ label {
+    color: #ffc107;
+  }
+
+  .feedback-rating input:focus-visible + label {
+    outline: 2px solid #198754;
+    outline-offset: 3px;
+  }
+</style>
+{% endblock %}
+{% block page_messages %}
+{% if messages %}
+<div class="container pt-3">
+  {% for message in messages %}
+  <div class="alert {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-danger{% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}alert-success{% else %}alert-warning{% endif %} mb-2" role="alert">
+    {{ message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+{% block content %}
+<h1 class="page-title animated slideInDown">
+  Feedback
+</h1>
+
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-7">
+        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-3" style="width: 64px; height: 64px">
+              <i class="bi bi-chat-heart-fill text-success fs-2"></i>
+            </div>
+            <h3 class="fw-bold mb-1">Tell Us How We Can Improve</h3>
+            <p class="text-muted mb-0">Your feedback helps us make the service better.</p>
+          </div>
+
+          <form method="POST" class="auth-form">
+            {% csrf_token %}
+            <fieldset class="border-0 p-0 mb-4">
+              <legend class="form-label fw-semibold text-muted text-center">
+                Rate your experience
+              </legend>
+              <div class="feedback-rating" role="radiogroup" aria-label="Rate your experience">
+                <input type="radio" id="star5" name="rating" value="5" required />
+                <label for="star5" title="5 stars" aria-label="5 stars">&#9733;</label>
+                <input type="radio" id="star4" name="rating" value="4" />
+                <label for="star4" title="4 stars" aria-label="4 stars">&#9733;</label>
+                <input type="radio" id="star3" name="rating" value="3" />
+                <label for="star3" title="3 stars" aria-label="3 stars">&#9733;</label>
+                <input type="radio" id="star2" name="rating" value="2" />
+                <label for="star2" title="2 stars" aria-label="2 stars">&#9733;</label>
+                <input type="radio" id="star1" name="rating" value="1" />
+                <label for="star1" title="1 star" aria-label="1 star">&#9733;</label>
+              </div>
+            </fieldset>
+
+            <div class="mb-4">
+              <label for="feedback" class="form-label fw-semibold text-muted">Your Feedback</label>
+              <textarea
+                id="feedback"
+                name="feedback"
+                rows="6"
+                maxlength="900"
+                class="form-control form-control-lg bg-light border-0"
+                placeholder="Share what went well or what we could improve..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">
+              Submit Feedback <i class="bi bi-send ms-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}{% endblock %}

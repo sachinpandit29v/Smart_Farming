@@ -1,0 +1,119 @@
+{% extends "user/base_user.html" %}
+{% load static %}
+{% block title %}Contact Us - Smart Agriculture Farming{% endblock %}
+{% block extra_head %}{% endblock %}
+{% block page_messages %}{% endblock %}
+{% block content %}
+
+<!-- Contact Start -->
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <!-- Form Column -->
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5">
+          <div
+            class="d-inline-block rounded-pill bg-success bg-opacity-10 text-success py-2 px-3 mb-3 fw-semibold"
+          >
+            Get In Touch
+          </div>
+          <h2 class="display-6 mb-4 fw-bold text-dark">
+            Have Any Query? Please Contact Us
+          </h2>
+          <p class="text-muted mb-4">
+            We are here to help you with any questions regarding our smart
+            farming platform, crop predictions, or disease detection. Drop us a
+            message and we'll get back to you shortly.
+          </p>
+
+          <form>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input
+                    type="text"
+                    class="form-control bg-light border-0"
+                    id="name"
+                    placeholder="Your Name"
+                  />
+                  <label for="name" class="text-muted">Your Name</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input
+                    type="email"
+                    class="form-control bg-light border-0"
+                    id="email"
+                    placeholder="Your Email"
+                  />
+                  <label for="email" class="text-muted">Your Email</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input
+                    type="text"
+                    class="form-control bg-light border-0"
+                    id="subject"
+                    placeholder="Subject"
+                  />
+                  <label for="subject" class="text-muted">Subject</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea
+                    class="form-control bg-light border-0"
+                    placeholder="Leave a message here"
+                    id="message"
+                    style="height: 150px"
+                  ></textarea>
+                  <label for="message" class="text-muted">Message</label>
+                </div>
+              </div>
+              <div class="col-12 mt-4">
+                <button
+                  type="submit"
+                  class="btn btn-success btn-lg rounded-pill px-4 shadow-sm w-100"
+                >
+                  Send Message
+                  <i class="bi bi-send-fill ms-2"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Image Column (Fixed from iframe) -->
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+        <div
+          class="position-relative overflow-hidden rounded-4 shadow-sm"
+          style="min-height: 500px"
+        >
+          <!-- Changed from <iframe> to <img> because you cannot iframe an image file -->
+          <img
+            class="w-100 h-100 position-absolute object-fit-cover"
+            src="{% static 'user/img/conta.jpg' %}"
+            alt="Contact Us"
+            style="top: 0; left: 0"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Contact End -->
+
+<!-- Back to Top -->
+<a
+  href="#"
+  class="btn btn-success btn-lg rounded-circle shadow position-fixed bottom-0 end-0 m-4"
+  style="z-index: 1000"
+  aria-label="Back to top"
+>
+  <i class="bi bi-arrow-up"></i>
+</a>
+{% endblock %}
+{% block extra_scripts %}{% endblock %}

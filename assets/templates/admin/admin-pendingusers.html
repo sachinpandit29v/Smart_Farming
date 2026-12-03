@@ -1,0 +1,64 @@
+{% extends "admin/base_admin.html" %} {% block title %}Pending Users | Smart
+Agriculture{% endblock %} {% block page_content %}
+<div class="main-content">
+  <div class="container-fluid py-4">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Pending Users</h4>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle">
+            <thead>
+              <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Profile</th>
+                <th scope="col">Username</th>
+                <th scope="col">Email</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for i in u %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>
+                  <img
+                    src="/media/{{ i.user_image }}"
+                    class="rounded-circle"
+                    alt="User photo"
+                    width="40"
+                    height="40"
+                    style="object-fit: cover"
+                  />
+                </td>
+                <td>{{ i.user_username }}</td>
+                <td>{{ i.user_email }}</td>
+                <td>{{ i.user_contact }}</td>
+                <td>
+                  <span class="badge badge-warning">{{ i.user_status }}</span>
+                </td>
+                <td>
+                  <a
+                    href="{% url 'adminaccept' i.user_id %}"
+                    class="btn btn-success btn-sm rounded-pill"
+                  >
+                    Accept
+                  </a>
+                  <a
+                    href="{% url 'adminreject' i.user_id %}"
+                    class="btn btn-danger btn-sm rounded-pill"
+                  >
+                    Reject
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

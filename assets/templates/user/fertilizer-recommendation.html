@@ -1,0 +1,224 @@
+{% extends "user/base_user.html" %}
+{% load static %}
+{% block title %}Fertilizer Recommendation - Smart Agriculture Farming{% endblock %}
+{% block extra_head %}{% endblock %}
+{% block page_messages %}
+{% if messages %}
+<div class="container pt-3">
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags|default:'info' }} mb-2" role="alert">
+    {{ message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+{% block content %}
+<h1 class="page-title animated slideInDown">
+  Fertilizer Recommendation
+</h1>
+
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-3" style="width: 64px; height: 64px">
+              <i class="bi bi-flower1 text-success fs-2"></i>
+            </div>
+            <h3 class="fw-bold mb-1">Soil &amp; Crop Data</h3>
+            <p class="text-muted small">
+              Enter your field conditions to get a fertilizer recommendation.
+            </p>
+          </div>
+
+          <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label for="Temperature" class="form-label fw-semibold text-muted">Temperature</label>
+              <div class="input-group">
+                <input type="number" id="Temperature" name="Temperature" class="form-control bg-light border-0" placeholder="25 - 38" step="1" min="25" max="38" required />
+                <span class="input-group-text bg-light border-0">°C</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="Humidity" class="form-label fw-semibold text-muted">Humidity</label>
+              <div class="input-group">
+                <input type="number" id="Humidity" name="Humidity" class="form-control bg-light border-0" placeholder="50 - 72" step="1" min="50" max="72" required />
+                <span class="input-group-text bg-light border-0">%</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="Moisture" class="form-label fw-semibold text-muted">Moisture</label>
+              <div class="input-group">
+                <input type="number" id="Moisture" name="Moisture" class="form-control bg-light border-0" placeholder="25 - 65" step="1" min="25" max="65" required />
+                <span class="input-group-text bg-light border-0">%</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="soil_type" class="form-label fw-semibold text-muted">Soil Type</label>
+              <select id="soil_type" name="soil_type" class="form-select bg-light border-0" required>
+                <option value="" disabled selected>Select soil type</option>
+                <option value="Sandy">Sandy</option>
+                <option value="Loamy">Loamy</option>
+                <option value="Black">Black</option>
+                <option value="Red">Red</option>
+                <option value="Clayey">Clayey</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="Crop_type" class="form-label fw-semibold text-muted">Crop Type</label>
+              <select id="Crop_type" name="Crop_type" class="form-select bg-light border-0" required>
+                <option value="" disabled selected>Select crop type</option>
+                <option value="Paddy">Paddy</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Tobacco">Tobacco</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Sugarcane">Sugarcane</option>
+                <option value="Barley">Barley</option>
+                <option value="Millets">Millets</option>
+                <option value="Oil seeds">Oil seeds</option>
+                <option value="Pulses">Pulses</option>
+                <option value="Ground Nuts">Ground Nuts</option>
+                <option value="Maize">Maize</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="Nitrogen" class="form-label fw-semibold text-muted">Nitrogen (N)</label>
+              <div class="input-group">
+                <input type="number" id="Nitrogen" name="Nitrogen" class="form-control bg-light border-0" placeholder="4 - 42" step="1" min="4" max="42" required />
+                <span class="input-group-text bg-light border-0">%</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="Phosphorous" class="form-label fw-semibold text-muted">Phosphorus (P)</label>
+              <div class="input-group">
+                <input type="number" id="Phosphorous" name="Phosphorous" class="form-control bg-light border-0" placeholder="0 - 42" step="1" min="0" max="42" required />
+                <span class="input-group-text bg-light border-0">%</span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="Potassium" class="form-label fw-semibold text-muted">Potassium (K)</label>
+              <div class="input-group">
+                <input type="number" id="Potassium" name="Potassium" class="form-control bg-light border-0" placeholder="0 - 19" step="1" min="0" max="19" required />
+                <span class="input-group-text bg-light border-0">%</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">
+              Recommend Fertilizer <i class="bi bi-magic ms-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.3s">
+        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5 h-100">
+          <h3 class="text-center fw-bold mb-4">Fertilizer Recommendation Results</h3>
+
+          {% if recommended_fertilizer %}
+          <div class="alert alert-success border-0 rounded-4 text-center p-4 mb-4 shadow-sm">
+            <p class="text-muted mb-2 text-uppercase small fw-bold letter-spacing">
+              Recommended Fertilizer
+            </p>
+            <h1 class="display-5 fw-bold text-success mb-0">
+              {{ recommended_fertilizer }}
+            </h1>
+          </div>
+          {% endif %}
+
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="bg-light rounded-4 p-3">
+                <h5 class="fw-bold text-center mb-3">Model Metrics</h5>
+                <div style="position: relative; height: 300px; width: 100%">
+                  <canvas id="fertilizerChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="table-responsive rounded-4 overflow-hidden border">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="bg-success bg-opacity-10 text-success">
+                    <tr>
+                      <th class="py-3 ps-4">Metric</th>
+                      <th class="py-3 text-end pe-4">Value</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="ps-4 fw-semibold text-muted">Accuracy</td>
+                      <td class="text-end pe-4 fw-bold">{{ accuracy }}%</td>
+                    </tr>
+                    <tr>
+                      <td class="ps-4 fw-semibold text-muted">Recall</td>
+                      <td class="text-end pe-4 fw-bold">{{ recall }}%</td>
+                    </tr>
+                    <tr>
+                      <td class="ps-4 fw-semibold text-muted">Precision</td>
+                      <td class="text-end pe-4 fw-bold">{{ precision }}%</td>
+                    </tr>
+                    <tr>
+                      <td class="ps-4 fw-semibold text-muted">F1-Score</td>
+                      <td class="text-end pe-4 fw-bold">{{ f1 }}%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const chartCanvas = document.getElementById("fertilizerChart");
+  if (chartCanvas) {
+    new Chart(chartCanvas, {
+      type: "bar",
+      data: {
+        labels: ["Accuracy", "Recall", "Precision", "F1-Score"],
+        datasets: [{
+          backgroundColor: ["#1f7a3d", "#155c2d", "#4caf50", "#81c784"],
+          borderRadius: 8,
+          data: [
+            {{ accuracy|default:'null' }},
+            {{ recall|default:'null' }},
+            {{ precision|default:'null' }},
+            {{ f1|default:'null' }}
+          ],
+          barThickness: 40
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { callback: function(value) { return value + "%"; } },
+            grid: { color: "rgba(0,0,0,0.05)" }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "user/base_user.html" %}
+{% load static %}
+{% block title %}Disease Detection - Smart Agriculture Farming{% endblock %}
+{% block extra_head %}{% endblock %}
+{% block page_messages %}
+{% if messages %}
+<div class="container pt-3">
+  {% for message in messages %}
+  <div class="alert {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-danger{% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}alert-success{% else %}alert-warning{% endif %} mb-2" role="alert">
+    {{ message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+{% block content %}
+<h1 class="page-title animated slideInDown">
+  Disease Detection
+</h1>
+
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-3" style="width: 64px; height: 64px">
+              <i class="bi bi-bug-fill text-success fs-2"></i>
+            </div>
+            <h3 class="fw-bold mb-1">Upload a Leaf Image</h3>
+            <p class="text-muted small mb-0">
+              Use a clear photo of a single leaf for the best result.
+            </p>
+          </div>
+
+          <form action="{% url 'user_disease_detection' %}" method="POST" enctype="multipart/form-data" class="auth-form">
+            {% csrf_token %}
+            <div class="mb-4">
+              <label for="data_file" class="form-label fw-semibold text-muted">
+                Plant Image
+              </label>
+              <input
+                type="file"
+                name="data_file"
+                class="form-control form-control-lg fs-6 bg-light border-0"
+                id="data_file"
+                accept="image/*"
+                required
+              />
+              <div class="form-text">Accepted formats: common image files.</div>
+            </div>
+            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">
+              Detect Disease <i class="bi bi-search ms-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.3s">
+        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5 h-100">
+          <h3 class="text-center fw-bold mb-4">Detection Results</h3>
+          {% if prediction %}
+          <div class="alert alert-success border-0 rounded-4 text-center p-4 mb-4 shadow-sm">
+            <p class="text-muted mb-2 text-uppercase small fw-bold">Prediction</p>
+            <h4 class="fw-bold text-success mb-0">{{ prediction }}</h4>
+          </div>
+          {% if disease_chart_data %}
+          <h5 class="fw-bold mb-3">Top Matches</h5>
+          {% for item in disease_chart_data %}
+          <div class="mb-3">
+            <div class="d-flex justify-content-between gap-3 mb-1">
+              <span class="fw-semibold text-muted">{{ item.label }}</span>
+              <span class="text-muted">{{ item.score }}%</span>
+            </div>
+            <div class="progress rounded-pill" role="progressbar" aria-label="{{ item.label }}" aria-valuenow="{{ item.score }}" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar bg-success rounded-pill" style="width: {{ item.score }}%"></div>
+            </div>
+          </div>
+          {% endfor %}
+          {% endif %}
+          {% else %}
+          <div class="bg-light rounded-4 p-4 text-center text-muted">
+            Upload a leaf image to see the predicted disease and confidence scores.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}{% endblock %}

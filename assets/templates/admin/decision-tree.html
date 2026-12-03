@@ -1,0 +1,90 @@
+{% extends "admin/base_admin.html" %} {% block title %}Decision Tree Algorithm |
+Smart Agriculture{% endblock %} {% block page_content %}
+<div class="main-content">
+  <div class="container-fluid py-4">
+    <!-- Crop Prediction -->
+    <h2 class="text-center h4 font-weight-bold mb-4">
+      Decision Tree Algorithm for Crop Prediction
+    </h2>
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-6 text-center">
+        <a href="{% url 'Decision_btn' %}" class="btn btn-dark"
+          >Run Crop Prediction Algorithm</a
+        >
+      </div>
+    </div>
+    <div class="row justify-content-center mb-5">
+      <div class="col-md-10 col-lg-8">
+        <div class="card">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="bg-dark text-white">
+                  <tr>
+                    <th>Name of Algorithm</th>
+                    <th>Accuracy</th>
+                    <th>Precession</th>
+                    <th>F1 Score</th>
+                    <th>Recall</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{ i.Name }}</td>
+                    <td>{{ i.Accuracy }}</td>
+                    <td>{{ i.Precession }}</td>
+                    <td>{{ i.F1_Score }}</td>
+                    <td>{{ i.Recall }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fertilizer Recommendation -->
+    <h2 class="text-center h4 font-weight-bold mb-4">
+      Decision Tree Algorithm for Fertilizer Recommendation
+    </h2>
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-6 text-center">
+        <a href="{% url 'Decision_btn2' %}" class="btn btn-dark"
+          >Run Fertilizer Recommendation Algorithm</a
+        >
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="card">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="bg-dark text-white">
+                  <tr>
+                    <th>Name of Algorithm</th>
+                    <th>Accuracy</th>
+                    <th>Precession</th>
+                    <th>F1 Score</th>
+                    <th>Recall</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{ j.Name }}</td>
+                    <td>{{ j.Accuracy }}</td>
+                    <td>{{ j.Precession }}</td>
+                    <td>{{ j.F1_Score }}</td>
+                    <td>{{ j.Recall }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

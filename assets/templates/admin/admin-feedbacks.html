@@ -1,0 +1,49 @@
+{% extends "admin/base_admin.html" %} {% block title %}User Feedback | Smart
+Agriculture{% endblock %} {% block page_content %}
+<div class="main-content">
+  <div class="container-fluid py-4">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Feedbacks</h4>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Photo</th>
+                    <th>Username</th>
+                    <th>Rating</th>
+                    <th>Feedback</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for i in back %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>
+                      <img
+                        src="/media/{{ i.user_details.user_image }}"
+                        class="rounded-circle"
+                        alt="User photo"
+                        width="30"
+                        height="30"
+                        style="object-fit: cover"
+                      />
+                    </td>
+                    <td>{{ i.user_details.user_username }}</td>
+                    <td>{{ i.star_rating }}</td>
+                    <td>{{ i.star_feedback }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and local environment variables
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Django runtime files
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+
+# Large model files (the YOLOv4 weights exceed GitHub's 100 MB file limit)
+Dataset/yolov4_model.h5
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
