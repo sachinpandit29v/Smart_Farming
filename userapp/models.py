@@ -8,7 +8,7 @@ class UserDetails(models.Model):
     user_contact = models.CharField(max_length=15, null=True, blank=True)
     user_password = models.CharField(max_length=50, null=True, blank=True)  # Note: Never store plain passwords in real projects
     user_image = models.FileField(upload_to="images/", null=True, blank=True)
-    user_status = models.CharField(max_length=20, null=True, blank=True, default="pending")
+    user_status = models.CharField(max_length=20, null=True, blank=True, default="Accepted")
 
     # These two fields seem unused (you already have UserFeedbackModels)
     user_feedback = models.TextField(max_length=1000, null=True, blank=True)

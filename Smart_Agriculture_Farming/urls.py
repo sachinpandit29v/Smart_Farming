@@ -26,16 +26,9 @@ urlpatterns = [
     #admin views
     path('admin/', admin.site.urls),
     path('admin-dashboard',admin_views.admin_dashboard,name='admin_dashboard'),
-    path('pending-users',admin_views.pending_users,name='pending_users'),
     path('all-users',admin_views.all_users,name='all_users'),
-    path('accept-user/<int:id>', admin_views.accept_user, name = 'accept_user'),
-    path('reject-user/<int:id>', admin_views.reject_user, name = 'reject'),
     path('delete-user/<int:id>', admin_views.delete_user, name = 'delete_user'),
-    path('delete-dataset/<int:id>', admin_views.delete_dataset, name = 'delete_dataset'),
     path('adminlogout',admin_views.adminlogout, name='adminlogout'),
-    path('upload-dataset',admin_views.upload_dataset,name="upload_dataset"),
-    path('view-dataset', admin_views.viewdataset, name = 'viewdataset'),
-    path('view-view', admin_views.view_view, name='view_view'),
     path('Randomalgo', admin_views.Randomalgo, name = 'Randomalgo'),
     path('Random_btn', admin_views.Random_btn, name='Random_btn'),
     path('Random_btn2', admin_views.Random_btn2, name='Random_btn2'),
@@ -45,13 +38,6 @@ urlpatterns = [
     path('user-graph',admin_views.user_graph,name='user_graph'),
     path("admin-change-status/<int:id>",admin_views.Change_Status,name="change_status"),
     path("delete_user/<int:id>",admin_views.delete_User,name="delete_user"),
-    path("adminrejectbtn/<int:x>",admin_views.Admin_Accept_Button,name="adminaccept"),
-    path("adminacceptbtn/<int:x>",admin_views.Admin_Reject_Btn,name="adminreject"),
-    path('admin_dataset_btn',admin_views.admin_dataset_btn,name='admin_dataset_btn'),
-
-
-
-    
     #user views
     path('user-profile',user_views.user_profile,name='user_profile'),
     path('user-about',user_views.user_about,name='user_about'),

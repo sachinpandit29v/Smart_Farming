@@ -1,86 +1,235 @@
-{% extends "user/base_user.html" %}
-{% load static %}
-{% block title %}Disease Detection - Smart Agriculture Farming{% endblock %}
-{% block extra_head %}{% endblock %}
-{% block page_messages %}
-{% if messages %}
-<div class="container pt-3">
-  {% for message in messages %}
-  <div class="alert {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-danger{% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}alert-success{% else %}alert-warning{% endif %} mb-2" role="alert">
-    {{ message }}
-  </div>
-  {% endfor %}
-</div>
-{% endif %}
+{% extends "user/base_user.html" %} {% load static %} {% block title %}Disease
+Detection - Smart Agriculture Farming{% endblock %} {% block extra_head %}
+<style>
+  :root {
+    --agri-primary: #1f7a3d;
+    --agri-primary-dark: #155c2d;
+    --agri-bg: #f7fcf8;
+    --agri-soft: #eaf6ee;
+  }
+
+  .text-agri {
+    color: var(--agri-primary) !important;
+  }
+
+  .bg-agri-soft {
+    background-color: var(--agri-soft) !important;
+  }
+
+  .btn-agri {
+    background-color: var(--agri-primary);
+    border-color: var(--agri-primary);
+    color: #fff;
+  }
+
+  .btn-agri:hover,
+  .btn-agri:focus {
+    background-color: var(--agri-primary-dark);
+    border-color: var(--agri-primary-dark);
+    color: #fff;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #ffffff 0%, #edf7f0 100%);
+    border: 1px solid #dceee1;
+  }
+
+  .surface-card {
+    border: 1px solid #e4efe7;
+    box-shadow: 0 4px 16px rgba(21, 92, 45, 0.05);
+  }
+
+  .upload-box {
+    border: 2px dashed #bfe0ca;
+    background-color: #f8fcf9;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .upload-box:hover {
+    border-color: var(--agri-primary);
+    background-color: #f1faf3;
+  }
+
+  .prediction-highlight {
+    background: linear-gradient(120deg, #155c2d 0%, #1f7a3d 70%, #2e9455 100%);
+    color: #fff;
+  }
+
+  .progress-bar.bg-agri {
+    background-color: var(--agri-primary) !important;
+  }
+
+  .match-row {
+    background-color: #f8fcf9;
+    border: 1px solid #e4efe7;
+  }
+</style>
 {% endblock %}
 {% block content %}
-<h1 class="page-title animated slideInDown">
-  Disease Detection
-</h1>
+<div class="container-fluid py-4 px-3 px-md-4">
+  <!-- Header Banner -->
+  <header class="hero-banner rounded-4 p-4 mb-4">
+    <div
+      class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"
+    >
+      <div>
+        <span
+          class="badge bg-agri-soft text-agri rounded-pill px-3 py-2 fw-semibold mb-2"
+        >
+          <i class="bi bi-shield-check me-1"></i> Computer Vision
+        </span>
+        <h1 class="h3 fw-bold text-dark mb-1">Disease Detection</h1>
+        <p class="text-muted mb-0">
+          Upload a clear photo of a plant leaf to identify potential diseases
+          and view confidence scores.
+        </p>
+      </div>
+    </div>
+  </header>
 
-<div class="container-xxl py-5">
-  <div class="container">
-    <div class="row g-5">
-      <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.1s">
-        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5">
-          <div class="text-center mb-4">
-            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-3" style="width: 64px; height: 64px">
-              <i class="bi bi-bug-fill text-success fs-2"></i>
+  <div class="row g-4">
+    <!-- Upload Column -->
+    <div class="col-lg-5">
+      <div class="card surface-card rounded-4 bg-white h-100">
+        <div class="card-body p-4 d-flex flex-column">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span
+              class="rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+              style="width: 48px; height: 48px; flex: 0 0 48px"
+            >
+              <i class="bi bi-camera fs-4"></i>
+            </span>
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0">Upload a Leaf Image</h2>
+              <p class="small text-muted mb-0">
+                Clear, single-leaf photos give the best results
+              </p>
             </div>
-            <h3 class="fw-bold mb-1">Upload a Leaf Image</h3>
-            <p class="text-muted small mb-0">
-              Use a clear photo of a single leaf for the best result.
-            </p>
           </div>
 
-          <form action="{% url 'user_disease_detection' %}" method="POST" enctype="multipart/form-data" class="auth-form">
+          <form
+            action="{% url 'user_disease_detection' %}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="auth-form d-flex flex-column flex-grow-1"
+          >
             {% csrf_token %}
-            <div class="mb-4">
-              <label for="data_file" class="form-label fw-semibold text-muted">
-                Plant Image
-              </label>
+
+            <div class="upload-box rounded-4 p-4 text-center mb-3">
+              <div id="previewPlaceholder">
+                <i class="bi bi-cloud-arrow-up text-agri fs-1 d-block mb-2"></i>
+                <div class="fw-semibold text-dark mb-1">Select Plant Image</div>
+                <div class="small text-muted mb-3">
+                  JPG, PNG, or common image formats
+                </div>
+              </div>
+
+              <div id="previewWrapper" class="d-none mb-3">
+                <img
+                  id="leafPreviewImg"
+                  src="#"
+                  alt="Selected leaf preview"
+                  class="img-fluid rounded-3 shadow-sm"
+                  style="max-height: 220px; object-fit: cover"
+                />
+              </div>
+
               <input
                 type="file"
                 name="data_file"
-                class="form-control form-control-lg fs-6 bg-light border-0"
+                class="form-control"
                 id="data_file"
                 accept="image/*"
                 required
               />
-              <div class="form-text">Accepted formats: common image files.</div>
             </div>
-            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">
+
+            <div class="rounded-3 p-3 bg-light mb-4 small text-muted">
+              <div class="fw-semibold text-dark mb-1">
+                <i class="bi bi-lightbulb text-agri me-1"></i> Photo Tips
+              </div>
+              <ul class="mb-0 ps-3">
+                <li>Capture a single leaf against a simple background.</li>
+                <li>Use bright, natural lighting without heavy shadows.</li>
+              </ul>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-agri btn-lg w-100 rounded-pill fw-semibold shadow-sm mt-auto"
+            >
               Detect Disease <i class="bi bi-search ms-2"></i>
             </button>
           </form>
         </div>
       </div>
+    </div>
 
-      <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.3s">
-        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5 h-100">
-          <h3 class="text-center fw-bold mb-4">Detection Results</h3>
+    <!-- Results Column -->
+    <div class="col-lg-7">
+      <div class="card surface-card rounded-4 bg-white h-100">
+        <div class="card-body p-4 d-flex flex-column">
+          <div class="mb-4">
+            <h2 class="h5 fw-bold text-dark mb-0">Detection Results</h2>
+            <p class="small text-muted mb-0">
+              Predicted condition and top confidence matches
+            </p>
+          </div>
+
           {% if prediction %}
-          <div class="alert alert-success border-0 rounded-4 text-center p-4 mb-4 shadow-sm">
-            <p class="text-muted mb-2 text-uppercase small fw-bold">Prediction</p>
-            <h4 class="fw-bold text-success mb-0">{{ prediction }}</h4>
+          <div
+            class="prediction-highlight rounded-4 p-4 mb-4 text-center shadow-sm"
+          >
+            <span
+              class="badge bg-white bg-opacity-25 text-white rounded-pill px-3 py-2 fw-semibold mb-2"
+            >
+              <i class="bi bi-patch-check-fill me-1"></i> Detected Condition
+            </span>
+            <h3 class="h2 fw-bold text-white mb-0">{{ prediction }}</h3>
           </div>
+
           {% if disease_chart_data %}
-          <h5 class="fw-bold mb-3">Top Matches</h5>
-          {% for item in disease_chart_data %}
-          <div class="mb-3">
-            <div class="d-flex justify-content-between gap-3 mb-1">
-              <span class="fw-semibold text-muted">{{ item.label }}</span>
-              <span class="text-muted">{{ item.score }}%</span>
+          <h3 class="h6 fw-bold text-dark mb-3">Top Matches</h3>
+          <div class="d-flex flex-column gap-3">
+            {% for item in disease_chart_data %}
+            <div class="match-row rounded-3 p-3">
+              <div
+                class="d-flex justify-content-between align-items-center gap-3 mb-2"
+              >
+                <span class="fw-semibold text-dark">{{ item.label }}</span>
+                <span
+                  class="badge rounded-pill bg-agri-soft text-agri fw-bold px-3 py-1"
+                >
+                  {{ item.score }}%
+                </span>
+              </div>
+              <div
+                class="progress rounded-pill"
+                role="progressbar"
+                aria-label="{{ item.label }}"
+                aria-valuenow="{{ item.score }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                style="height: 8px"
+              >
+                <div
+                  class="progress-bar bg-agri rounded-pill"
+                  style="width: {{ item.score }}%;"
+                ></div>
+              </div>
             </div>
-            <div class="progress rounded-pill" role="progressbar" aria-label="{{ item.label }}" aria-valuenow="{{ item.score }}" aria-valuemin="0" aria-valuemax="100">
-              <div class="progress-bar bg-success rounded-pill" style="width: {{ item.score }}%"></div>
-            </div>
+            {% endfor %}
           </div>
-          {% endfor %}
-          {% endif %}
-          {% else %}
-          <div class="bg-light rounded-4 p-4 text-center text-muted">
-            Upload a leaf image to see the predicted disease and confidence scores.
+          {% endif %} {% else %}
+          <div class="rounded-4 p-5 text-center bg-agri-soft text-agri my-auto">
+            <i class="bi bi-bug-fill fs-1 d-block mb-3"></i>
+            <div class="h6 fw-bold mb-1">Ready for analysis</div>
+            <p class="small mb-0">
+              Upload a leaf image on the left to see the predicted disease and
+              confidence scores.
+            </p>
           </div>
           {% endif %}
         </div>
@@ -88,5 +237,21 @@
     </div>
   </div>
 </div>
+{% endblock %} {% block extra_scripts %}
+<script>
+  document
+    .getElementById("data_file")
+    ?.addEventListener("change", function (event) {
+      const file = event.target.files?.[0];
+      const previewImg = document.getElementById("leafPreviewImg");
+      const previewWrapper = document.getElementById("previewWrapper");
+      const placeholder = document.getElementById("previewPlaceholder");
+
+      if (file && previewImg && previewWrapper && placeholder) {
+        previewImg.src = URL.createObjectURL(file);
+        previewWrapper.classList.remove("d-none");
+        placeholder.classList.add("d-none");
+      }
+    });
+</script>
 {% endblock %}
-{% block extra_scripts %}{% endblock %}

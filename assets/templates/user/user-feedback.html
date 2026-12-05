@@ -1,8 +1,49 @@
-{% extends "user/base_user.html" %}
-{% load static %}
-{% block title %}Feedback - Smart Agriculture Farming{% endblock %}
-{% block extra_head %}
+{% extends "user/base_user.html" %} {% load static %} {% block title %}Feedback
+- Smart Agriculture Farming{% endblock %} {% block extra_head %}
 <style>
+  :root {
+    --agri-primary: #1f7a3d;
+    --agri-primary-dark: #155c2d;
+    --agri-bg: #f7fcf8;
+    --agri-soft: #eaf6ee;
+  }
+
+  .text-agri {
+    color: var(--agri-primary) !important;
+  }
+
+  .bg-agri-soft {
+    background-color: var(--agri-soft) !important;
+  }
+
+  .btn-agri {
+    background-color: var(--agri-primary);
+    border-color: var(--agri-primary);
+    color: #fff;
+  }
+
+  .btn-agri:hover,
+  .btn-agri:focus {
+    background-color: var(--agri-primary-dark);
+    border-color: var(--agri-primary-dark);
+    color: #fff;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #ffffff 0%, #edf7f0 100%);
+    border: 1px solid #dceee1;
+  }
+
+  .surface-card {
+    border: 1px solid #e4efe7;
+    box-shadow: 0 4px 16px rgba(21, 92, 45, 0.05);
+  }
+
+  .rating-box {
+    background-color: #f8fcf9;
+    border: 1px solid #e4efe7;
+  }
+
   .feedback-rating {
     direction: rtl;
     text-align: center;
@@ -17,11 +58,18 @@
 
   .feedback-rating label {
     display: inline-block;
-    padding: 0.25rem;
-    color: #adb5bd;
+    padding: 0.25rem 0.35rem;
+    color: #cbd5e1;
     cursor: pointer;
-    font-size: 2.25rem;
+    font-size: 2.4rem;
     line-height: 1;
+    transition:
+      transform 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .feedback-rating label:hover {
+    transform: scale(1.1);
   }
 
   .feedback-rating input:checked ~ label,
@@ -31,73 +79,136 @@
   }
 
   .feedback-rating input:focus-visible + label {
-    outline: 2px solid #198754;
+    outline: 2px solid var(--agri-primary);
     outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  .form-control:focus {
+    border-color: var(--agri-primary);
+    box-shadow: 0 0 0 0.2rem rgba(31, 122, 61, 0.15);
   }
 </style>
 {% endblock %}
-{% block page_messages %}
-{% if messages %}
-<div class="container pt-3">
-  {% for message in messages %}
-  <div class="alert {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-danger{% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}alert-success{% else %}alert-warning{% endif %} mb-2" role="alert">
-    {{ message }}
-  </div>
-  {% endfor %}
-</div>
-{% endif %}
-{% endblock %}
 {% block content %}
-<h1 class="page-title animated slideInDown">
-  Feedback
-</h1>
+<div class="container-fluid py-4 px-3 px-md-4">
+  <!-- Header Banner -->
+  <header class="hero-banner rounded-4 p-4 mb-4">
+    <div
+      class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"
+    >
+      <div>
+        <span
+          class="badge bg-agri-soft text-agri rounded-pill px-3 py-2 fw-semibold mb-2"
+        >
+          <i class="bi bi-chat-heart-fill me-1"></i> Share Your Thoughts
+        </span>
+        <h1 class="h3 fw-bold text-dark mb-1">Feedback</h1>
+        <p class="text-muted mb-0">
+          Your ratings and suggestions help us improve our crop, fertilizer, and
+          disease tools.
+        </p>
+      </div>
+    </div>
+  </header>
 
-<div class="container-xxl py-5">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8 col-xl-7">
-        <div class="bg-white border-0 shadow-lg rounded-4 p-4 p-md-5">
-          <div class="text-center mb-4">
-            <div class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-3" style="width: 64px; height: 64px">
-              <i class="bi bi-chat-heart-fill text-success fs-2"></i>
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <div class="card surface-card rounded-4 bg-white">
+        <div class="card-body p-4 p-md-5">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <span
+              class="rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+              style="width: 48px; height: 48px; flex: 0 0 48px"
+            >
+              <i class="bi bi-chat-square-text fs-4"></i>
+            </span>
+            <div>
+              <h2 class="h5 fw-bold text-dark mb-0">
+                Tell Us How We Can Improve
+              </h2>
+              <p class="small text-muted mb-0">
+                We read every submission carefully
+              </p>
             </div>
-            <h3 class="fw-bold mb-1">Tell Us How We Can Improve</h3>
-            <p class="text-muted mb-0">Your feedback helps us make the service better.</p>
           </div>
 
           <form method="POST" class="auth-form">
             {% csrf_token %}
-            <fieldset class="border-0 p-0 mb-4">
-              <legend class="form-label fw-semibold text-muted text-center">
-                Rate your experience
+
+            <fieldset class="rating-box rounded-4 p-4 mb-4">
+              <legend
+                class="float-none w-auto px-2 small fw-bold text-uppercase text-agri mb-2 text-center"
+              >
+                Rate Your Experience
               </legend>
-              <div class="feedback-rating" role="radiogroup" aria-label="Rate your experience">
-                <input type="radio" id="star5" name="rating" value="5" required />
-                <label for="star5" title="5 stars" aria-label="5 stars">&#9733;</label>
+
+              <div
+                class="feedback-rating"
+                role="radiogroup"
+                aria-label="Rate your experience"
+              >
+                <input
+                  type="radio"
+                  id="star5"
+                  name="rating"
+                  value="5"
+                  required
+                />
+                <label for="star5" title="5 stars" aria-label="5 stars"
+                  >★</label
+                >
                 <input type="radio" id="star4" name="rating" value="4" />
-                <label for="star4" title="4 stars" aria-label="4 stars">&#9733;</label>
+                <label for="star4" title="4 stars" aria-label="4 stars"
+                  >★</label
+                >
                 <input type="radio" id="star3" name="rating" value="3" />
-                <label for="star3" title="3 stars" aria-label="3 stars">&#9733;</label>
+                <label for="star3" title="3 stars" aria-label="3 stars"
+                  >★</label
+                >
                 <input type="radio" id="star2" name="rating" value="2" />
-                <label for="star2" title="2 stars" aria-label="2 stars">&#9733;</label>
+                <label for="star2" title="2 stars" aria-label="2 stars"
+                  >★</label
+                >
                 <input type="radio" id="star1" name="rating" value="1" />
-                <label for="star1" title="1 star" aria-label="1 star">&#9733;</label>
+                <label for="star1" title="1 star" aria-label="1 star">★</label>
+              </div>
+
+              <div
+                id="ratingLabel"
+                class="text-center small fw-semibold text-muted mt-2"
+              >
+                Select a star rating
               </div>
             </fieldset>
 
             <div class="mb-4">
-              <label for="feedback" class="form-label fw-semibold text-muted">Your Feedback</label>
+              <div
+                class="d-flex justify-content-between align-items-center mb-2"
+              >
+                <label
+                  for="feedback"
+                  class="form-label small fw-semibold text-dark mb-0"
+                >
+                  Your Feedback
+                </label>
+                <span id="charCount" class="small text-muted">0 / 900</span>
+              </div>
               <textarea
                 id="feedback"
                 name="feedback"
-                rows="6"
+                rows="5"
                 maxlength="900"
-                class="form-control form-control-lg bg-light border-0"
+                class="form-control"
                 placeholder="Share what went well or what we could improve..."
                 required
               ></textarea>
             </div>
-            <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">
+
+            <button
+              type="submit"
+              class="btn btn-agri btn-lg w-100 rounded-pill fw-semibold shadow-sm"
+            >
               Submit Feedback <i class="bi bi-send ms-2"></i>
             </button>
           </form>
@@ -106,5 +217,35 @@
     </div>
   </div>
 </div>
+{% endblock %} {% block extra_scripts %}
+<script>
+  (function () {
+    const ratingLabels = {
+      1: "1 / 5 — Needs work",
+      2: "2 / 5 — Fair",
+      3: "3 / 5 — Okay",
+      4: "4 / 5 — Good",
+      5: "5 / 5 — Excellent!",
+    };
+
+    const labelEl = document.getElementById("ratingLabel");
+    document.querySelectorAll('input[name="rating"]').forEach((input) => {
+      input.addEventListener("change", function () {
+        if (labelEl) {
+          labelEl.textContent = ratingLabels[this.value] || "";
+          labelEl.classList.remove("text-muted");
+          labelEl.classList.add("text-agri");
+        }
+      });
+    });
+
+    const textarea = document.getElementById("feedback");
+    const charCount = document.getElementById("charCount");
+    textarea?.addEventListener("input", function () {
+      if (charCount) {
+        charCount.textContent = `${this.value.length} / 900`;
+      }
+    });
+  })();
+</script>
 {% endblock %}
-{% block extra_scripts %}{% endblock %}

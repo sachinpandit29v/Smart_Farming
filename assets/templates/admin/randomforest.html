@@ -1,90 +1,347 @@
 {% extends "admin/base_admin.html" %} {% block title %}Random Forest | Smart
 Agriculture{% endblock %} {% block page_content %}
-<div class="main-content">
-  <div class="container-fluid py-4">
-    <!-- Crop Prediction -->
-    <h2 class="text-center h4 font-weight-bold mb-4">
-      Random Forest Algorithm for Crop Prediction
-    </h2>
-    <div class="row justify-content-center mb-4">
-      <div class="col-md-6 text-center">
-        <a href="{% url 'Random_btn' %}" class="btn btn-dark"
-          >Run Crop Prediction Algorithm</a
-        >
-      </div>
-    </div>
-    <div class="row justify-content-center mb-5">
-      <div class="col-md-10 col-lg-8">
-        <div class="card">
-          <div class="card-body p-0">
-            <div class="table-responsive">
-              <table class="table table-striped table-hover align-middle mb-0">
-                <thead class="bg-dark text-white">
-                  <tr>
-                    <th>Name of Algorithm</th>
-                    <th>Accuracy</th>
-                    <th>Precession</th>
-                    <th>F1 Score</th>
-                    <th>Recall</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>{{ i.Name }}</td>
-                    <td>{{ i.Accuracy }}</td>
-                    <td>{{ i.Precession }}</td>
-                    <td>{{ i.F1_Score }}</td>
-                    <td>{{ i.Recall }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<!-- Bootstrap 5.3 & Bootstrap Icons (remove if already loaded in base_admin.html) -->
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+/>
 
-    <!-- Fertilizer Recommendation -->
-    <h2 class="text-center h4 font-weight-bold mb-4">
-      Random Forest Algorithm for Fertilizer Recommendation
-    </h2>
-    <div class="row justify-content-center mb-4">
-      <div class="col-md-6 text-center">
-        <a href="{% url 'Random_btn2' %}" class="btn btn-dark"
-          >Run Fertilizer Recommendation Algorithm</a
-        >
+<style>
+  :root {
+    --agri-primary: #1f7a3d;
+    --agri-primary-dark: #155c2d;
+    --agri-bg: #f7fcf8;
+    --agri-soft: #eaf6ee;
+  }
+
+  body {
+    background-color: var(--agri-bg);
+  }
+
+  .text-agri {
+    color: var(--agri-primary) !important;
+  }
+
+  .bg-agri-soft {
+    background-color: var(--agri-soft) !important;
+  }
+
+  .btn-agri {
+    background-color: var(--agri-primary);
+    border-color: var(--agri-primary);
+    color: #fff;
+  }
+
+  .btn-agri:hover,
+  .btn-agri:focus {
+    background-color: var(--agri-primary-dark);
+    border-color: var(--agri-primary-dark);
+    color: #fff;
+  }
+
+  .btn-outline-agri {
+    color: var(--agri-primary);
+    border-color: #cfe5d6;
+    background-color: #fff;
+  }
+
+  .btn-outline-agri:hover {
+    background-color: var(--agri-soft);
+    border-color: var(--agri-primary);
+    color: var(--agri-primary-dark);
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #ffffff 0%, #edf7f0 100%);
+    border: 1px solid #dceee1;
+  }
+
+  .model-card {
+    border: 1px solid #e6efe8;
+    box-shadow: 0 2px 12px rgba(0, 40, 0, 0.03);
+    transition:
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .model-card:hover {
+    box-shadow: 0 8px 22px rgba(21, 92, 45, 0.07);
+    border-color: #cfe5d6;
+  }
+
+  .icon-box {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+  }
+
+  .metric-tile {
+    background-color: #f8fcf9;
+    border: 1px solid #e4efe7;
+  }
+</style>
+
+<div class="main-content">
+  <main class="container-fluid py-4 px-3 px-md-4">
+    <!-- Header Banner -->
+    <header class="hero-banner rounded-4 p-4 mb-4">
+      <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"
+      >
+        <div>
+          <span
+            class="badge bg-agri-soft text-agri rounded-pill px-3 py-2 fw-semibold mb-2"
+          >
+            <i class="bi bi-cpu-fill me-1"></i> Machine Learning Models
+          </span>
+          <h1 class="h3 fw-bold text-dark mb-1">Random Forest Evaluation</h1>
+          <p class="text-muted mb-0">
+            Train and inspect evaluation metrics for Crop Prediction and
+            Fertilizer Recommendation.
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a
+            href="{% url 'admin_graph' %}"
+            class="btn btn-outline-agri rounded-3 px-3 py-2 fw-semibold"
+          >
+            <i class="bi bi-bar-chart-line me-1"></i> Model Reports
+          </a>
+        </div>
       </div>
-    </div>
-    <div class="row justify-content-center">
-      <div class="col-md-10 col-lg-8">
-        <div class="card">
-          <div class="card-body p-0">
-            <div class="table-responsive">
-              <table class="table table-striped table-hover align-middle mb-0">
-                <thead class="bg-dark text-white">
-                  <tr>
-                    <th>Name of Algorithm</th>
-                    <th>Accuracy</th>
-                    <th>Precession</th>
-                    <th>F1 Score</th>
-                    <th>Recall</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>{{ j.Name }}</td>
-                    <td>{{ j.Accuracy }}</td>
-                    <td>{{ j.Precession }}</td>
-                    <td>{{ j.F1_Score }}</td>
-                    <td>{{ j.Recall }}</td>
-                  </tr>
-                </tbody>
-              </table>
+    </header>
+
+    <!-- Two-Column Model Comparison -->
+    <div class="row g-4">
+      <!-- Crop Prediction -->
+      <div class="col-lg-6">
+        <div class="card model-card h-100 rounded-4 bg-white">
+          <div class="card-body p-4 d-flex flex-column">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"
+            >
+              <div class="d-flex align-items-center gap-3">
+                <span
+                  class="icon-box rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+                >
+                  <i class="bi bi-flower1 fs-4"></i>
+                </span>
+                <div>
+                  <h2 class="h5 fw-bold text-dark mb-1">Crop Prediction</h2>
+                  <span class="badge bg-light text-dark border rounded-pill">
+                    Algorithm: {{ i.Name|default:"Random Forest" }}
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href="{% url 'Random_btn' %}"
+                class="btn btn-agri rounded-3 px-3 py-2 fw-semibold"
+              >
+                <i class="bi bi-play-fill me-1"></i> Run Algorithm
+              </a>
             </div>
+
+            {% if i %}
+            <div class="row g-3 mt-auto">
+              <div class="col-6">
+                <div class="metric-tile rounded-3 p-3 h-100">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-1"
+                  >
+                    <span class="small text-muted fw-semibold text-uppercase"
+                      >Accuracy</span
+                    >
+                    <i class="bi bi-bullseye text-agri"></i>
+                  </div>
+                  <div class="fs-3 fw-bold text-dark">
+                    {{ i.Accuracy|default:"—" }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile rounded-3 p-3 h-100">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-1"
+                  >
+                    <span class="small text-muted fw-semibold text-uppercase"
+                      >Precision</span
+                    >
+                    <i class="bi bi-crosshair text-agri"></i>
+                  </div>
+                  <div class="fs-3 fw-bold text-dark">
+                    {{ i.Precession|default:"—" }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile rounded-3 p-3 h-100">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-1"
+                  >
+                    <span class="small text-muted fw-semibold text-uppercase"
+                      >F1 Score</span
+                    >
+                    <i class="bi bi-graph-up-arrow text-agri"></i>
+                  </div>
+                  <div class="fs-3 fw-bold text-dark">
+                    {{ i.F1_Score|default:"—" }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile rounded-3 p-3 h-100">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-1"
+                  >
+                    <span class="small text-muted fw-semibold text-uppercase"
+                      >Recall</span
+                    >
+                    <i class="bi bi-check2-all text-agri"></i>
+                  </div>
+                  <div class="fs-3 fw-bold text-dark">
+                    {{ i.Recall|default:"—" }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% else %}
+            <div
+              class="alert border-0 rounded-3 bg-agri-soft text-agri d-flex align-items-center mb-0 mt-auto"
+            >
+              <i class="bi bi-info-circle-fill fs-5 me-3"></i>
+              <div>
+                <div class="fw-semibold">Model not run yet</div>
+                <div class="small">
+                  Click <strong>Run Algorithm</strong> to compute crop
+                  prediction metrics.
+                </div>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Fertilizer Recommendation -->
+      <div class="col-lg-6">
+        <div class="card model-card h-100 rounded-4 bg-white">
+          <div class="card-body p-4 d-flex flex-column">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"
+            >
+              <div class="d-flex align-items-center gap-3">
+                <span
+                  class="icon-box rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+                >
+                  <i class="bi bi-droplet-half fs-4"></i>
+                </span>
+                <div>
+                  <h2 class="h5 fw-bold text-dark mb-1">
+                    Fertilizer Recommendation
+                  </h2>
+                  <span class="badge bg-light text-dark border rounded-pill">
+                    Algorithm: {{ j.Name|default:"Random Forest" }}
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href="{% url 'Random_btn2' %}"
+                class="btn btn-agri rounded-3 px-3 py-2 fw-semibold"
+              >
+                <i class="bi bi-play-fill me-1"></i> Run Algorithm
+              </a>
+            </div>
+
+            {% if j %}
+            <div class="row g-3 mt-auto">
+              <div class="col-6">
+                <div class="metric-tile rounded-3 p-3 h-100">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-1"
+                  >
+                    <span class="small text-muted fw-semibold text-uppercase"
+                      >Accuracy</span
+                    >
+                    <i class="bi bi-bullseye text-agri"></i>
+                  </div>
+                  <div class="fs-3 fw-bold text-dark">
+                    {{ j.Accuracy|default:"—" }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile rounded-3 p-3 h-100">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-1"
+                  >
+                    <span class="small text-muted fw-semibold text-uppercase"
+                      >Precision</span
+                    >
+                    <i class="bi bi-crosshair text-agri"></i>
+                  </div>
+                  <div class="fs-3 fw-bold text-dark">
+                    {{ j.Precession|default:"—" }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile rounded-3 p-3 h-100">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-1"
+                  >
+                    <span class="small text-muted fw-semibold text-uppercase"
+                      >F1 Score</span
+                    >
+                    <i class="bi bi-graph-up-arrow text-agri"></i>
+                  </div>
+                  <div class="fs-3 fw-bold text-dark">
+                    {{ j.F1_Score|default:"—" }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile rounded-3 p-3 h-100">
+                  <div
+                    class="d-flex align-items-center justify-content-between mb-1"
+                  >
+                    <span class="small text-muted fw-semibold text-uppercase"
+                      >Recall</span
+                    >
+                    <i class="bi bi-check2-all text-agri"></i>
+                  </div>
+                  <div class="fs-3 fw-bold text-dark">
+                    {{ j.Recall|default:"—" }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% else %}
+            <div
+              class="alert border-0 rounded-3 bg-agri-soft text-agri d-flex align-items-center mb-0 mt-auto"
+            >
+              <i class="bi bi-info-circle-fill fs-5 me-3"></i>
+              <div>
+                <div class="fw-semibold">Model not run yet</div>
+                <div class="small">
+                  Click <strong>Run Algorithm</strong> to compute fertilizer
+                  recommendation metrics.
+                </div>
+              </div>
+            </div>
+            {% endif %}
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 {% endblock %}

@@ -1,452 +1,291 @@
-{% extends "user/base_user.html" %}
-{% load static %}
-{% block title %}Dashboard - Smart Agriculture Farming{% endblock %}
-{% block extra_head %}
+{% extends "user/base_user.html" %} {% block title %}Dashboard - Smart
+Agriculture Farming{% endblock %} {% block extra_head %}
 <style>
-  .dashboard-cover {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 175px;
-    margin-bottom: 1.2rem;
-    padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
+  :root {
+    --agri-primary: #1f7a3d;
+    --agri-primary-dark: #155c2d;
+    --agri-bg: #f7fcf8;
+    --agri-soft: #eaf6ee;
+  }
+
+  .text-agri {
+    color: var(--agri-primary) !important;
+  }
+
+  .bg-agri-soft {
+    background-color: var(--agri-soft) !important;
+  }
+
+  /* Welcome Hero */
+  .welcome-panel {
+    position: relative;
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: 1.25rem;
     color: #fff;
-    background-image:
-      linear-gradient(100deg, rgba(8, 52, 39, 0.94), rgba(12, 81, 51, 0.78) 58%, rgba(12, 81, 51, 0.22)),
-      url("{% static 'user/img/3.jpg' %}");
-    background-position: center;
-    background-size: cover;
-    box-shadow: 0 0.75rem 2rem rgba(19, 70, 47, 0.14);
+    background: linear-gradient(120deg, #123f2a 0%, #1f7a3d 65%, #2f9657 100%);
+    box-shadow: 0 1rem 2rem rgba(19, 70, 47, 0.14);
   }
 
-  .dashboard-cover-profile {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    min-width: 0;
-  }
-
-  .dashboard-cover-avatar {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    width: 98px;
-    height: 98px;
-    overflow: hidden;
-    border: 4px solid rgba(255, 255, 255, 0.9);
+  .welcome-panel::after {
+    position: absolute;
+    top: -5rem;
+    right: -3rem;
+    width: 18rem;
+    height: 18rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 50%;
-    color: #177548;
-    background: #dff4e7;
-    box-shadow: 0 0 0 5px rgba(37, 196, 113, 0.62);
+    box-shadow:
+      0 0 0 2rem rgba(255, 255, 255, 0.05),
+      0 0 0 4rem rgba(255, 255, 255, 0.03);
+    content: "";
+    pointer-events: none;
   }
 
-  .dashboard-cover-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .welcome-panel-content {
+    position: relative;
+    z-index: 1;
   }
 
-  .dashboard-cover-avatar i {
-    font-size: 3.2rem;
-  }
-
-  .dashboard-account-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-bottom: 0.4rem;
-    padding: 0.3rem 0.65rem;
-    border-radius: 999px;
-    color: #e5fff0;
-    background: rgba(255, 255, 255, 0.16);
-    font-size: 0.76rem;
-    font-weight: 600;
-  }
-
-  .dashboard-cover h1 {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    font-weight: 700;
-  }
-
-  .dashboard-cover p {
-    margin: 0.3rem 0 0;
-    color: rgba(255, 255, 255, 0.82);
-  }
-
-  .dashboard-cover-quote {
-    max-width: 220px;
-    text-align: right;
-  }
-
-  .dashboard-cover-quote p {
-    color: #fff;
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  .dashboard-cover-quote a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.7rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.62);
-    border-radius: 0.6rem;
-    color: #fff;
-    font-size: 0.8rem;
-    text-decoration: none;
-  }
-
-  .dashboard-stat {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    height: 100%;
-    padding: 1rem;
-    border: 1px solid #e9f0ec;
-    border-radius: 1rem;
+  /* Action Cards */
+  .tool-card {
+    border: 1px solid #e4efe7;
     background: #fff;
-    box-shadow: 0 0.4rem 1.2rem rgba(27, 70, 49, 0.05);
+    box-shadow: 0 4px 14px rgba(21, 92, 45, 0.04);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+    text-decoration: none;
     color: inherit;
-    text-decoration: none;
   }
 
-  .dashboard-stat-icon {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 0.9rem;
-    color: #18804e;
-    background: #e3f7ea;
-    font-size: 1.35rem;
+  .tool-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--agri-primary);
+    box-shadow: 0 12px 24px rgba(21, 92, 45, 0.1);
+    color: inherit;
   }
 
-  .dashboard-stat-label {
-    display: block;
-    color: #71847b;
-    font-size: 0.78rem;
+  .tool-icon {
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
   }
 
-  .dashboard-stat-value {
-    display: block;
-    margin-top: 0.1rem;
-    color: #153c2c;
-    font-size: 1.15rem;
-    font-weight: 700;
+  .tool-arrow {
+    transition: transform 0.18s ease;
   }
 
-  .dashboard-progress {
-    height: 0.45rem;
-    margin-top: 0.4rem;
-    border-radius: 999px;
-    background: #e6eeea;
-  }
-
-  .dashboard-progress .progress-bar {
-    border-radius: 999px;
-    background: linear-gradient(90deg, #169b59, #4bc77e);
-  }
-
-  .dashboard-panel {
-    height: 100%;
-    padding: 1.25rem;
-    border: 1px solid #e9f0ec;
-    border-radius: 1rem;
-    background: #fff;
-    box-shadow: 0 0.4rem 1.2rem rgba(27, 70, 49, 0.05);
-  }
-
-  .dashboard-panel-title {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-bottom: 1rem;
-    color: #17352b;
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-
-  .dashboard-panel-title i {
-    color: #16834e;
-    font-size: 1.2rem;
-  }
-
-  .dashboard-photo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 145px;
-    height: 145px;
-    margin: 0.5rem auto 1rem;
-    overflow: hidden;
-    border: 2px dashed #7bc798;
-    border-radius: 50%;
-    color: #187b4a;
-    background: #e3f4e9;
-  }
-
-  .dashboard-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .dashboard-photo i {
-    font-size: 4.2rem;
-  }
-
-  .dashboard-detail {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.8rem 0;
-    border-bottom: 1px solid #edf2ef;
-  }
-
-  .dashboard-detail:last-child {
-    border-bottom: 0;
-  }
-
-  .dashboard-detail-icon {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 0.7rem;
-    color: #16834e;
-    background: #eaf7ef;
-  }
-
-  .dashboard-detail-label {
-    display: block;
-    color: #17352b;
-    font-size: 0.82rem;
-    font-weight: 600;
-  }
-
-  .dashboard-detail-value {
-    display: block;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    color: #71847b;
-    font-size: 0.76rem;
-  }
-
-  .dashboard-state {
-    margin-left: auto;
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    color: #147344;
-    background: #e0f6e8;
-    font-size: 0.72rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .dashboard-help {
-    margin-top: 1rem;
-    padding: 1rem;
-    border-radius: 1rem;
-    background: #e2f6e9;
-  }
-
-  .dashboard-help p {
-    color: #60766a;
-    font-size: 0.82rem;
-  }
-
-  @media (max-width: 575.98px) {
-    .dashboard-cover {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
-    .dashboard-cover-profile {
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .dashboard-cover-avatar {
-      width: 76px;
-      height: 76px;
-    }
-
-    .dashboard-cover-quote {
-      text-align: left;
-    }
+  .tool-card:hover .tool-arrow {
+    transform: translateX(4px);
   }
 </style>
 {% endblock %}
-{% block page_messages %}{% endblock %}
 {% block content %}
-{% if messages %}
-{% for message in messages %}
-<div class="alert {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-danger{% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}alert-success{% else %}alert-warning{% endif %}" role="alert">
-  {{ message }}
-</div>
-{% endfor %}
-{% endif %}
+<div class="container-fluid py-4 px-3 px-md-4">
+  <!-- Welcome Hero -->
+  <section class="welcome-panel p-4 p-md-5 mb-4">
+    <div
+      class="welcome-panel-content d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4"
+    >
+      <div style="max-width: 600px">
+        <span
+          class="badge bg-white bg-opacity-25 text-white rounded-pill px-3 py-2 fw-semibold mb-3"
+        >
+          <i class="bi bi-leaf-fill me-1"></i> Farmer Workspace
+        </span>
+        <h1 class="display-6 fw-bold text-white mb-2">
+          Welcome back, {{ la.user_username|default:"Farmer" }}
+        </h1>
+        <p class="text-white text-opacity-90 mb-0 fs-6 lh-lg">
+          Your farm workspace is ready. Choose a tool below to get practical
+          guidance for crop planning, fertilizer, and plant health.
+        </p>
+      </div>
 
-<section class="dashboard-cover" aria-label="Farmer account overview">
-  <div class="dashboard-cover-profile">
-    <div class="dashboard-cover-avatar">
-      {% if la.user_image %}
-      <img src="{{ la.user_image.url }}" alt="Profile" />
-      {% else %}
-      <i class="bi bi-person-fill"></i>
-      {% endif %}
-    </div>
-    <div>
-      <span class="dashboard-account-badge"><i class="bi bi-leaf-fill"></i> Farmer Account</span>
-      <h1>{% if la.user_username %}{{ la.user_username }}{% else %}Welcome{% endif %}</h1>
-      <p><i class="bi bi-envelope me-2"></i>{{ la.user_email }}</p>
-    </div>
-  </div>
-  <div class="dashboard-cover-quote">
-    <p>“Better Farms,<br />Brighter Tomorrows”</p>
-    <a href="{% url 'user_profile' %}"><i class="bi bi-pencil-square"></i> Manage Profile</a>
-  </div>
-</section>
-
-<section class="row g-3 mb-4" aria-label="Quick overview">
-  <div class="col-sm-6 col-xl-3">
-    <a href="{% url 'user_profile' %}" class="dashboard-stat">
-      <span class="dashboard-stat-icon"><i class="bi bi-person-check-fill"></i></span>
-      <span class="flex-grow-1">
-        <span class="dashboard-stat-label">Profile Completeness</span>
-        <span class="dashboard-stat-value">{{ profile_completeness }}%</span>
-        <span class="progress dashboard-progress" role="progressbar" aria-valuenow="{{ profile_completeness }}" aria-valuemin="0" aria-valuemax="100">
-          <span class="progress-bar" style="width: {{ profile_completeness }}%"></span>
-        </span>
-      </span>
-    </a>
-  </div>
-  <div class="col-sm-6 col-xl-3">
-    <a href="{% url 'user_crop_prediction' %}" class="dashboard-stat">
-      <span class="dashboard-stat-icon"><i class="bi bi-flower1"></i></span>
-      <span>
-        <span class="dashboard-stat-label">Crop Planning</span>
-        <span class="dashboard-stat-value">Get a recommendation</span>
-      </span>
-    </a>
-  </div>
-  <div class="col-sm-6 col-xl-3">
-    <a href="{% url 'user_disease_detection' %}" class="dashboard-stat">
-      <span class="dashboard-stat-icon" style="color:#6045b5;background:#eee9ff"><i class="bi bi-shield-plus"></i></span>
-      <span>
-        <span class="dashboard-stat-label">Disease Detection</span>
-        <span class="dashboard-stat-value">Scan a leaf</span>
-      </span>
-    </a>
-  </div>
-  <div class="col-sm-6 col-xl-3">
-    <a href="{% url 'user_fertilizer_recommendation' %}" class="dashboard-stat">
-      <span class="dashboard-stat-icon" style="color:#a76b08;background:#fff3d4"><i class="bi bi-moisture"></i></span>
-      <span>
-        <span class="dashboard-stat-label">Fertilizer Guidance</span>
-        <span class="dashboard-stat-value">Find a recommendation</span>
-      </span>
-    </a>
-  </div>
-</section>
-
-<section class="row g-3" aria-label="Account details">
-  <div class="col-md-5 col-xl-3">
-    <div class="dashboard-panel text-center">
-      <h2 class="dashboard-panel-title justify-content-center"><i class="bi bi-camera-fill"></i> Profile Photo</h2>
-      <div class="dashboard-photo">
-        {% if la.user_image %}
-        <img src="{{ la.user_image.url }}" alt="Profile" />
-        {% else %}
-        <i class="bi bi-person-fill"></i>
-        {% endif %}
-      </div>
-      <p class="text-muted small">Keep your account recognizable with a profile photo.</p>
-      <a href="{% url 'user_profile' %}" class="btn btn-success btn-sm rounded-pill px-4">
-        Update Photo
-      </a>
-    </div>
-  </div>
-
-  <div class="col-md-7 col-xl-5">
-    <div class="dashboard-panel">
-      <h2 class="dashboard-panel-title"><i class="bi bi-person-lines-fill"></i> Personal Information</h2>
-      <p class="text-muted small mb-3">Your account details at a glance.</p>
-      <div class="dashboard-detail">
-        <span class="dashboard-detail-icon"><i class="bi bi-person-fill"></i></span>
-        <span class="flex-grow-1">
-          <span class="dashboard-detail-label">Username</span>
-          <span class="dashboard-detail-value">{{ la.user_username|default:"Not provided" }}</span>
-        </span>
-      </div>
-      <div class="dashboard-detail">
-        <span class="dashboard-detail-icon"><i class="bi bi-envelope-fill"></i></span>
-        <span class="flex-grow-1">
-          <span class="dashboard-detail-label">Email Address</span>
-          <span class="dashboard-detail-value">{{ la.user_email|default:"Not provided" }}</span>
-        </span>
-      </div>
-      <div class="dashboard-detail">
-        <span class="dashboard-detail-icon"><i class="bi bi-telephone-fill"></i></span>
-        <span class="flex-grow-1">
-          <span class="dashboard-detail-label">Contact Number</span>
-          <span class="dashboard-detail-value">{{ la.user_contact|default:"Not provided" }}</span>
-        </span>
-      </div>
-      <a href="{% url 'user_profile' %}" class="btn btn-outline-success btn-sm rounded-pill px-3 mt-3">
-        Edit Profile <i class="bi bi-arrow-right ms-1"></i>
-      </a>
-    </div>
-  </div>
-
-  <div class="col-xl-4">
-    <div class="dashboard-panel">
-      <h2 class="dashboard-panel-title"><i class="bi bi-shield-lock-fill"></i> Account Overview</h2>
-      <div class="dashboard-detail">
-        <span class="dashboard-detail-icon"><i class="bi bi-envelope-check-fill"></i></span>
-        <span class="flex-grow-1">
-          <span class="dashboard-detail-label">Email</span>
-          <span class="dashboard-detail-value">{% if la.user_email %}Email on file{% else %}Add an email address{% endif %}</span>
-        </span>
-        <span class="dashboard-state">{% if la.user_email %}Added{% else %}Missing{% endif %}</span>
-      </div>
-      <div class="dashboard-detail">
-        <span class="dashboard-detail-icon"><i class="bi bi-telephone-fill"></i></span>
-        <span class="flex-grow-1">
-          <span class="dashboard-detail-label">Phone</span>
-          <span class="dashboard-detail-value">{% if la.user_contact %}Contact on file{% else %}Add a contact number{% endif %}</span>
-        </span>
-        <span class="dashboard-state">{% if la.user_contact %}Added{% else %}Missing{% endif %}</span>
-      </div>
-      <div class="dashboard-detail">
-        <span class="dashboard-detail-icon"><i class="bi bi-person-check-fill"></i></span>
-        <span class="flex-grow-1">
-          <span class="dashboard-detail-label">Account Status</span>
-          <span class="dashboard-detail-value">Your current account state</span>
-        </span>
-        <span class="dashboard-state">{{ la.user_status|default:"pending"|title }}</span>
-      </div>
-      <div class="dashboard-help">
-        <h3 class="h6 fw-bold"><i class="bi bi-headset text-success me-2"></i>Need Help?</h3>
-        <p class="mb-2">Contact us if you need assistance with your account or farming tools.</p>
-        <a href="{% url 'user_contact' %}" class="btn btn-outline-success btn-sm rounded-pill px-3">
-          Contact Support
+      <div class="d-flex flex-wrap gap-2">
+        <a
+          href="{% url 'user_crop_prediction' %}"
+          class="btn btn-light text-agri fw-bold rounded-pill px-4 py-2 shadow-sm"
+        >
+          <i class="bi bi-flower1 me-1"></i> Predict Crop
+        </a>
+        <a
+          href="{% url 'user_disease_detection' %}"
+          class="btn btn-outline-light fw-semibold rounded-pill px-4 py-2"
+        >
+          <i class="bi bi-camera me-1"></i> Detect Disease
         </a>
       </div>
     </div>
-  </div>
-</section>
-{% endblock %}
-{% block extra_scripts %}{% endblock %}
+  </section>
+
+  <!-- Primary Farming Tools (3 columns) -->
+  <section aria-labelledby="dashboard-tools-heading" class="mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 fw-bold text-dark mb-0" id="dashboard-tools-heading">
+        Farming Tools
+      </h2>
+      <span class="small text-muted">AI-powered recommendations</span>
+    </div>
+
+    <div class="row g-4">
+      <!-- Crop Prediction -->
+      <div class="col-md-4">
+        <a
+          href="{% url 'user_crop_prediction' %}"
+          class="tool-card card h-100 rounded-4 p-4 d-flex flex-column"
+        >
+          <div class="d-flex align-items-start justify-content-between mb-3">
+            <span
+              class="tool-icon rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-flower1 fs-4"></i>
+            </span>
+            <span
+              class="badge bg-agri-soft text-agri rounded-pill px-2 py-1 fw-semibold"
+            >
+              ML Model
+            </span>
+          </div>
+          <h3 class="h5 fw-bold text-dark mb-2">Crop Prediction</h3>
+          <p class="small text-muted mb-4">
+            Use your soil and climate information to explore the most suitable
+            crop recommendation.
+          </p>
+          <span
+            class="mt-auto d-inline-flex align-items-center gap-2 text-agri fw-bold small"
+          >
+            Open tool <i class="bi bi-arrow-right tool-arrow"></i>
+          </span>
+        </a>
+      </div>
+
+      <!-- Fertilizer Recommendation -->
+      <div class="col-md-4">
+        <a
+          href="{% url 'user_fertilizer_recommendation' %}"
+          class="tool-card card h-100 rounded-4 p-4 d-flex flex-column"
+        >
+          <div class="d-flex align-items-start justify-content-between mb-3">
+            <span
+              class="tool-icon rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-droplet-half fs-4"></i>
+            </span>
+            <span
+              class="badge bg-agri-soft text-agri rounded-pill px-2 py-1 fw-semibold"
+            >
+              Soil Health
+            </span>
+          </div>
+          <h3 class="h5 fw-bold text-dark mb-2">Fertilizer Recommendation</h3>
+          <p class="small text-muted mb-4">
+            Get tailored fertilizer guidance based on your crop, soil nutrients,
+            and field measurements.
+          </p>
+          <span
+            class="mt-auto d-inline-flex align-items-center gap-2 text-agri fw-bold small"
+          >
+            Open tool <i class="bi bi-arrow-right tool-arrow"></i>
+          </span>
+        </a>
+      </div>
+
+      <!-- Disease Detection -->
+      <div class="col-md-4">
+        <a
+          href="{% url 'user_disease_detection' %}"
+          class="tool-card card h-100 rounded-4 p-4 d-flex flex-column"
+        >
+          <div class="d-flex align-items-start justify-content-between mb-3">
+            <span
+              class="tool-icon rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-shield-check fs-4"></i>
+            </span>
+            <span
+              class="badge bg-agri-soft text-agri rounded-pill px-2 py-1 fw-semibold"
+            >
+              Vision AI
+            </span>
+          </div>
+          <h3 class="h5 fw-bold text-dark mb-2">Disease Detection</h3>
+          <p class="small text-muted mb-4">
+            Upload a plant leaf image to check for signs of disease and review
+            the detection result.
+          </p>
+          <span
+            class="mt-auto d-inline-flex align-items-center gap-2 text-agri fw-bold small"
+          >
+            Open tool <i class="bi bi-arrow-right tool-arrow"></i>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Account & Feedback (2 balanced columns) -->
+  <section aria-labelledby="account-tools-heading">
+    <h2 class="h5 fw-bold text-dark mb-3" id="account-tools-heading">
+      Account & Feedback
+    </h2>
+
+    <div class="row g-4">
+      <!-- My Profile -->
+      <div class="col-md-6">
+        <a
+          href="{% url 'user_profile' %}"
+          class="tool-card card h-100 rounded-4 p-4 d-flex flex-row align-items-center justify-content-between gap-3"
+        >
+          <div class="d-flex align-items-center gap-3">
+            <span
+              class="tool-icon rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-person-circle fs-4"></i>
+            </span>
+            <div>
+              <h3 class="h6 fw-bold text-dark mb-1">My Profile</h3>
+              <p class="small text-muted mb-0">
+                Review and update your account information and profile photo.
+              </p>
+            </div>
+          </div>
+          <span
+            class="text-agri fw-bold small d-inline-flex align-items-center gap-1 text-nowrap"
+          >
+            Manage <i class="bi bi-arrow-right tool-arrow"></i>
+          </span>
+        </a>
+      </div>
+
+      <!-- Feedback -->
+      <div class="col-md-6">
+        <a
+          href="{% url 'user_feedback' %}"
+          class="tool-card card h-100 rounded-4 p-4 d-flex flex-row align-items-center justify-content-between gap-3"
+        >
+          <div class="d-flex align-items-center gap-3">
+            <span
+              class="tool-icon rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-chat-square-text fs-4"></i>
+            </span>
+            <div>
+              <h3 class="h6 fw-bold text-dark mb-1">Feedback</h3>
+              <p class="small text-muted mb-0">
+                Share your experience and help us improve the farming tools.
+              </p>
+            </div>
+          </div>
+          <span
+            class="text-agri fw-bold small d-inline-flex align-items-center gap-1 text-nowrap"
+          >
+            Share <i class="bi bi-arrow-right tool-arrow"></i>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %} {% block extra_scripts %}{% endblock %}

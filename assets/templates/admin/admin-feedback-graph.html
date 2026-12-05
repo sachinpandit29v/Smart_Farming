@@ -1,60 +1,266 @@
 {% extends "admin/base_admin.html" %} {% block title %}Feedback Graph | Smart
 Agriculture{% endblock %} {% block page_content %}
+<!-- Bootstrap 5.3 & Bootstrap Icons (remove if already loaded in base_admin.html) -->
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+/>
+
+<style>
+  :root {
+    --agri-primary: #1f7a3d;
+    --agri-primary-dark: #155c2d;
+    --agri-bg: #f7fcf8;
+    --agri-soft: #eaf6ee;
+  }
+
+  body {
+    background-color: var(--agri-bg);
+  }
+
+  .text-agri {
+    color: var(--agri-primary) !important;
+  }
+
+  .bg-agri-soft {
+    background-color: var(--agri-soft) !important;
+  }
+
+  .btn-outline-agri {
+    color: var(--agri-primary);
+    border-color: #cfe5d6;
+    background-color: #fff;
+  }
+
+  .btn-outline-agri:hover {
+    background-color: var(--agri-soft);
+    border-color: var(--agri-primary);
+    color: var(--agri-primary-dark);
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #ffffff 0%, #edf7f0 100%);
+    border: 1px solid #dceee1;
+  }
+
+  .surface-card {
+    border: 1px solid #e6efe8;
+    box-shadow: 0 2px 12px rgba(0, 40, 0, 0.03);
+  }
+
+  .stat-pill {
+    border: 1px solid #e6efe8;
+    background-color: #fff;
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .stat-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 40, 0, 0.06);
+  }
+</style>
+
 <div class="main-content">
-  <div class="container-fluid py-4">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <div class="card">
-          <div class="card-body">
-            <h2 class="text-center h5 font-weight-bold mb-2">
-              Sentiment Graph
-            </h2>
-            <h3 class="text-center h6 text-muted mb-4">
-              Feedback Graph Analysis
-            </h3>
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-            <div style="position: relative; height: 400px; width: 100%">
-              <canvas id="feedbackChart"></canvas>
-            </div>
+  <main class="container-fluid py-4 px-3 px-md-4">
+    <!-- Header Banner -->
+    <header class="hero-banner rounded-4 p-4 mb-4">
+      <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"
+      >
+        <div>
+          <span
+            class="badge bg-agri-soft text-agri rounded-pill px-3 py-2 fw-semibold mb-2"
+          >
+            <i class="bi bi-bar-chart-fill me-1"></i> Sentiment Distribution
+          </span>
+          <h1 class="h3 fw-bold text-dark mb-1">Feedback Graph Analysis</h1>
+          <p class="text-muted mb-0">
+            Visual breakdown of user feedback counts across all five sentiment
+            levels.
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a
+            href="{% url 'user_sentiment' %}"
+            class="btn btn-outline-agri rounded-3 px-3 py-2 fw-semibold"
+          >
+            <i class="bi bi-activity me-1"></i> Sentiment Table
+          </a>
+          <a
+            href="{% url 'user_feedbacks' %}"
+            class="btn btn-outline-agri rounded-3 px-3 py-2 fw-semibold"
+          >
+            <i class="bi bi-chat-square-text me-1"></i> All Feedback
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5-Category Summary Strip -->
+    <section
+      aria-label="Sentiment counts"
+      class="row row-cols-2 row-cols-md-5 g-3 mb-4"
+    >
+      <div class="col">
+        <div class="stat-pill rounded-4 p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="small fw-semibold text-agri">Very Positive</span>
+            <span>😊</span>
           </div>
+          <div class="fs-3 fw-bold text-dark">{{ vp|default:0 }}</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="stat-pill rounded-4 p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="small fw-semibold text-success">Positive</span>
+            <span>😀</span>
+          </div>
+          <div class="fs-3 fw-bold text-dark">{{ p|default:0 }}</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="stat-pill rounded-4 p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="small fw-semibold text-secondary">Neutral</span>
+            <span>😐</span>
+          </div>
+          <div class="fs-3 fw-bold text-dark">{{ ne|default:0 }}</div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="stat-pill rounded-4 p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="small fw-semibold text-warning">Negative</span>
+            <span>🤬</span>
+          </div>
+          <div class="fs-3 fw-bold text-dark">{{ n|default:0 }}</div>
+        </div>
+      </div>
+
+      <div class="col col-12">
+        <div class="stat-pill rounded-4 p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="small fw-semibold text-danger">Very Negative</span>
+            <span>😡</span>
+          </div>
+          <div class="fs-3 fw-bold text-dark">{{ vn|default:0 }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart Card -->
+    <div class="card surface-card rounded-4 bg-white">
+      <div class="card-body p-4">
+        <div
+          class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"
+        >
+          <div>
+            <h2 class="h5 fw-bold text-dark mb-1">Sentiment Graph</h2>
+            <p class="small text-muted mb-0">
+              Number of responses per sentiment category
+            </p>
+          </div>
+          <span
+            id="totalFeedbackBadge"
+            class="badge bg-agri-soft text-agri rounded-pill px-3 py-2 fw-semibold"
+          ></span>
+        </div>
+
+        <div style="position: relative; height: 400px; width: 100%">
+          <canvas id="feedbackChart"></canvas>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-  const feedbackData = {
-    labels: ['Very Positive', 'Positive', 'Neutral', 'Negative', 'Very Negative'],
-    datasets: [{
-      label: 'Feedback',
-      data: [{{vp}}, {{p}}, {{ne}}, {{n}}, {{vn}}],
-      backgroundColor: [
-        'rgba(240, 128, 128, 1)',
-        'rgba(144, 238, 144, 0.8)',
-        'rgba(255, 255, 224, 0.6)',
-        'rgba(173, 216, 230, 1)',
-        'rgba(255, 192, 203, 0.8)'
-      ],
-      borderColor: [
-        'rgba(173, 216, 230, 1)',
-        'rgba(144, 238, 144, 0.6)',
-        'rgba(255, 255, 224, 0.2)',
-        'rgba(255, 192, 203, 0.6)',
-        'rgba(240, 128, 128, 1)'
-      ],
-      borderWidth: 1
-    }]
-  };
+  document.addEventListener("DOMContentLoaded", function () {
+    const counts = [
+      {{ vp|default:0 }},
+      {{ p|default:0 }},
+      {{ ne|default:0 }},
+      {{ n|default:0 }},
+      {{ vn|default:0 }}
+    ];
 
-  new Chart(document.getElementById('feedbackChart'), {
-    type: 'bar',
-    data: feedbackData,
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: { y: { beginAtZero: true } }
+    const total = counts.reduce((sum, val) => sum + val, 0);
+    const totalBadge = document.getElementById("totalFeedbackBadge");
+    if (totalBadge) {
+      totalBadge.textContent = `${total} total responses`;
     }
+
+    const feedbackData = {
+      labels: ["Very Positive", "Positive", "Neutral", "Negative", "Very Negative"],
+      datasets: [
+        {
+          label: "Feedback Count",
+          data: counts,
+          backgroundColor: [
+            "rgba(21, 92, 45, 0.85)",
+            "rgba(31, 122, 61, 0.72)",
+            "rgba(108, 117, 125, 0.45)",
+            "rgba(253, 126, 20, 0.65)",
+            "rgba(220, 53, 69, 0.75)"
+          ],
+          borderColor: [
+            "#155c2d",
+            "#1f7a3d",
+            "#6c757d",
+            "#fd7e14",
+            "#dc3545"
+          ],
+          borderWidth: 1.5,
+          borderRadius: 8,
+          borderSkipped: false,
+          maxBarThickness: 64
+        }
+      ]
+    };
+
+    new Chart(document.getElementById("feedbackChart"), {
+      type: "bar",
+      data: feedbackData,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#155c2d",
+            padding: 10,
+            cornerRadius: 8
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: "#495057", font: { weight: "600" } }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: "rgba(0, 0, 0, 0.05)" },
+            ticks: {
+              precision: 0,
+              color: "#6c757d"
+            }
+          }
+        }
+      }
+    });
   });
 </script>
 {% endblock %}

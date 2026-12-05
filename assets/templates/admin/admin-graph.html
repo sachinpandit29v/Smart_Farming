@@ -2,100 +2,363 @@
 Agriculture{% endblock %} {% block extra_head %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 {% endblock %} {% block page_content %}
+<!-- Bootstrap 5.3 & Bootstrap Icons (remove if already loaded in base_admin.html) -->
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+/>
+
+<style>
+  :root {
+    --agri-primary: #1f7a3d;
+    --agri-primary-dark: #155c2d;
+    --agri-bg: #f7fcf8;
+    --agri-soft: #eaf6ee;
+  }
+
+  body {
+    background-color: var(--agri-bg);
+  }
+
+  .text-agri {
+    color: var(--agri-primary) !important;
+  }
+
+  .bg-agri-soft {
+    background-color: var(--agri-soft) !important;
+  }
+
+  .btn-outline-agri {
+    color: var(--agri-primary);
+    border-color: #cfe5d6;
+    background-color: #fff;
+  }
+
+  .btn-outline-agri:hover {
+    background-color: var(--agri-soft);
+    border-color: var(--agri-primary);
+    color: var(--agri-primary-dark);
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #ffffff 0%, #edf7f0 100%);
+    border: 1px solid #dceee1;
+  }
+
+  .chart-card {
+    border: 1px solid #e6efe8;
+    box-shadow: 0 2px 12px rgba(0, 40, 0, 0.03);
+    transition:
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .chart-card:hover {
+    box-shadow: 0 8px 22px rgba(21, 92, 45, 0.07);
+    border-color: #cfe5d6;
+  }
+
+  .icon-box {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+
+  .score-tile {
+    background-color: #f8fcf9;
+    border: 1px solid #e4efe7;
+  }
+</style>
+
 <div class="main-content">
-  <div class="container-fluid py-4">
-    <h2 class="text-center h4 font-weight-bold mb-4">Model Reports</h2>
-    <div class="row">
-      <div class="col-md-6 mb-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h3 class="text-center h6 font-weight-bold mb-3">
-              Crop Prediction Accuracy
-            </h3>
-            <div style="position: relative; height: 300px">
+  <main class="container-fluid py-4 px-3 px-md-4">
+    <!-- Header Banner -->
+    <header class="hero-banner rounded-4 p-4 mb-4">
+      <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3"
+      >
+        <div>
+          <span
+            class="badge bg-agri-soft text-agri rounded-pill px-3 py-2 fw-semibold mb-2"
+          >
+            <i class="bi bi-bar-chart-line-fill me-1"></i> Analytics &
+            Benchmarks
+          </span>
+          <h1 class="h3 fw-bold text-dark mb-1">Model Reports</h1>
+          <p class="text-muted mb-0">
+            Compare accuracy across Crop Prediction, Fertilizer Recommendation,
+            and Disease Detection models.
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a
+            href="{% url 'Randomalgo' %}"
+            class="btn btn-outline-agri rounded-3 px-3 py-2 fw-semibold"
+          >
+            <i class="bi bi-cpu me-1"></i> Random Forest Models
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Charts Grid -->
+    <div class="row g-4">
+      <!-- Crop Prediction Accuracy -->
+      <div class="col-lg-6">
+        <div class="card chart-card h-100 rounded-4 bg-white">
+          <div class="card-body p-4 d-flex flex-column">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"
+            >
+              <div class="d-flex align-items-center gap-3">
+                <span
+                  class="icon-box rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+                >
+                  <i class="bi bi-flower1 fs-5"></i>
+                </span>
+                <div>
+                  <h2 class="h6 fw-bold text-dark mb-0">
+                    Crop Prediction Accuracy
+                  </h2>
+                  <span class="small text-muted">4-algorithm comparison</span>
+                </div>
+              </div>
+              <span
+                id="cropBestBadge"
+                class="badge rounded-pill bg-agri-soft text-agri px-3 py-2 fw-semibold"
+              ></span>
+            </div>
+
+            <div class="mt-auto" style="position: relative; height: 300px">
               <canvas id="cropPredictionChart"></canvas>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="col-md-6 mb-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h3 class="text-center h6 font-weight-bold mb-3">
-              Fertilizer Recommendation Accuracy
-            </h3>
-            <div style="position: relative; height: 300px">
+      <!-- Fertilizer Recommendation Accuracy -->
+      <div class="col-lg-6">
+        <div class="card chart-card h-100 rounded-4 bg-white">
+          <div class="card-body p-4 d-flex flex-column">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"
+            >
+              <div class="d-flex align-items-center gap-3">
+                <span
+                  class="icon-box rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+                >
+                  <i class="bi bi-droplet-half fs-5"></i>
+                </span>
+                <div>
+                  <h2 class="h6 fw-bold text-dark mb-0">
+                    Fertilizer Recommendation Accuracy
+                  </h2>
+                  <span class="small text-muted">4-algorithm comparison</span>
+                </div>
+              </div>
+              <span
+                id="fertilizerBestBadge"
+                class="badge rounded-pill bg-agri-soft text-agri px-3 py-2 fw-semibold"
+              ></span>
+            </div>
+
+            <div class="mt-auto" style="position: relative; height: 300px">
               <canvas id="fertilizerRecommendationChart"></canvas>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="col-md-6 mb-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h3 class="text-center h6 font-weight-bold mb-3">
-              Disease Detection Accuracy
-            </h3>
-            <div style="position: relative; height: 300px">
-              <canvas id="DiseaseDetectionChart"></canvas>
+      <!-- Disease Detection Accuracy -->
+      <div class="col-12">
+        <div class="card chart-card rounded-4 bg-white">
+          <div class="card-body p-4">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4"
+            >
+              <div class="d-flex align-items-center gap-3">
+                <span
+                  class="icon-box rounded-3 bg-agri-soft text-agri d-flex align-items-center justify-content-center"
+                >
+                  <i class="bi bi-bug-fill fs-5"></i>
+                </span>
+                <div>
+                  <h2 class="h6 fw-bold text-dark mb-0">
+                    Disease Detection Accuracy
+                  </h2>
+                  <span class="small text-muted"
+                    >Deep learning vision model comparison</span
+                  >
+                </div>
+              </div>
+              <span
+                id="diseaseBestBadge"
+                class="badge rounded-pill bg-agri-soft text-agri px-3 py-2 fw-semibold"
+              ></span>
+            </div>
+
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-8">
+                <div style="position: relative; height: 280px">
+                  <canvas id="DiseaseDetectionChart"></canvas>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="d-flex flex-column gap-3">
+                  <div class="score-tile rounded-3 p-3">
+                    <div
+                      class="d-flex justify-content-between align-items-center mb-1"
+                    >
+                      <span class="small text-muted fw-semibold text-uppercase"
+                        >CNN</span
+                      >
+                      <i class="bi bi-diagram-3 text-primary"></i>
+                    </div>
+                    <div class="fs-3 fw-bold text-dark">
+                      {{ cnn|default:0 }}%
+                    </div>
+                    <div class="small text-muted">
+                      Convolutional Neural Network
+                    </div>
+                  </div>
+
+                  <div class="score-tile rounded-3 p-3">
+                    <div
+                      class="d-flex justify-content-between align-items-center mb-1"
+                    >
+                      <span class="small text-muted fw-semibold text-uppercase"
+                        >YOLOv4</span
+                      >
+                      <i class="bi bi-bounding-box text-agri"></i>
+                    </div>
+                    <div class="fs-3 fw-bold text-dark">
+                      {{ yolov4|default:0 }}%
+                    </div>
+                    <div class="small text-muted">
+                      Real-time object detection
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    const chartDefaults = {
-      type: 'bar',
-      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+    const setBestBadge = (elementId, labels, values) => {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const maxVal = Math.max(...values);
+      if (maxVal <= 0) {
+        el.textContent = "No data yet";
+        return;
+      }
+      const bestLabel = labels[values.indexOf(maxVal)];
+      el.textContent = `Top: ${bestLabel} (${maxVal}%)`;
     };
 
-    new Chart(document.getElementById('cropPredictionChart').getContext('2d'), {
-      ...chartDefaults,
+    const buildBarConfig = (labels, label, data, bgColors, borderColors) => ({
+      type: "bar",
       data: {
-        labels: ['SVM', 'Decision Tree', 'Random Forest', 'XGBoost'],
-        datasets: [{
-          label: 'Crop Prediction Accuracy',
-          data: [{{ svm|default:0 }}, {{ dt|default:0 }}, {{ rf|default:0 }}, {{ xg|default:0 }}],
-          backgroundColor: ['rgba(255,99,132,0.2)','rgba(255,159,64,0.2)','rgba(255,205,86,0.2)','rgba(75,192,192,0.2)'],
-          borderColor: ['rgba(255,99,132,1)','rgba(255,159,64,1)','rgba(255,205,86,1)','rgba(75,192,192,1)'],
-          borderWidth: 1
-        }]
-      }
+        labels,
+        datasets: [
+          {
+            label,
+            data,
+            backgroundColor: bgColors,
+            borderColor: borderColors,
+            borderWidth: 1.5,
+            borderRadius: 8,
+            borderSkipped: false,
+            maxBarThickness: 56,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#155c2d",
+            padding: 10,
+            cornerRadius: 8,
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: "#495057", font: { weight: "600" } },
+          },
+          y: {
+            beginAtZero: true,
+            suggestedMax: 100,
+            grid: { color: "rgba(0, 0, 0, 0.05)" },
+            ticks: {
+              color: "#6c757d",
+              callback: (value) => `${value}%`,
+            },
+          },
+        },
+      },
     });
 
-    new Chart(document.getElementById('fertilizerRecommendationChart').getContext('2d'), {
-      ...chartDefaults,
-      data: {
-        labels: ['SVM', 'Decision Tree', 'Random Forest', 'XGBoost'],
-        datasets: [{
-          label: 'Fertilizer Recommendation Accuracy',
-          data: [{{ svm2|default:0 }}, {{ dt2|default:0 }}, {{ rf2|default:0 }}, {{ xg2|default:0 }}],
-          backgroundColor: ['rgba(54,162,235,0.2)','rgba(75,192,192,0.2)','rgba(153,102,255,0.2)','rgba(201,203,207,0.2)'],
-          borderColor: ['rgba(54,162,235,1)','rgba(75,192,192,1)','rgba(153,102,255,1)','rgba(201,203,207,1)'],
-          borderWidth: 1
-        }]
-      }
-    });
+    const cropLabels = ["SVM", "Decision Tree", "Random Forest", "XGBoost"];
+    const cropData = [{{ svm|default:0 }}, {{ dt|default:0 }}, {{ rf|default:0 }}, {{ xg|default:0 }}];
+    setBestBadge("cropBestBadge", cropLabels, cropData);
+    new Chart(
+      document.getElementById("cropPredictionChart").getContext("2d"),
+      buildBarConfig(
+        cropLabels,
+        "Accuracy",
+        cropData,
+        ["rgba(13, 110, 253, 0.18)", "rgba(255, 193, 7, 0.22)", "rgba(31, 122, 61, 0.25)", "rgba(32, 201, 151, 0.22)"],
+        ["#0d6efd", "#ffc107", "#1f7a3d", "#20c997"]
+      )
+    );
 
-    new Chart(document.getElementById('DiseaseDetectionChart').getContext('2d'), {
-      ...chartDefaults,
-      data: {
-        labels: ['CNN', 'YOLOv4'],
-        datasets: [{
-          label: 'Disease Detection Accuracy',
-          data: [{{ cnn|default:0 }}, {{ yolov4|default:0 }}],
-          backgroundColor: ['rgba(54,162,235,0.2)','rgba(75,192,192,0.2)'],
-          borderColor: ['rgba(54,162,235,1)','rgba(75,192,192,1)'],
-          borderWidth: 1
-        }]
-      }
-    });
+    const fertLabels = ["SVM", "Decision Tree", "Random Forest", "XGBoost"];
+    const fertData = [{{ svm2|default:0 }}, {{ dt2|default:0 }}, {{ rf2|default:0 }}, {{ xg2|default:0 }}];
+    setBestBadge("fertilizerBestBadge", fertLabels, fertData);
+    new Chart(
+      document.getElementById("fertilizerRecommendationChart").getContext("2d"),
+      buildBarConfig(
+        fertLabels,
+        "Accuracy",
+        fertData,
+        ["rgba(13, 110, 253, 0.18)", "rgba(255, 193, 7, 0.22)", "rgba(31, 122, 61, 0.25)", "rgba(111, 66, 193, 0.18)"],
+        ["#0d6efd", "#ffc107", "#1f7a3d", "#6f42c1"]
+      )
+    );
+
+    const diseaseLabels = ["CNN", "YOLOv4"];
+    const diseaseData = [{{ cnn|default:0 }}, {{ yolov4|default:0 }}];
+    setBestBadge("diseaseBestBadge", diseaseLabels, diseaseData);
+    new Chart(
+      document.getElementById("DiseaseDetectionChart").getContext("2d"),
+      buildBarConfig(
+        diseaseLabels,
+        "Accuracy",
+        diseaseData,
+        ["rgba(13, 110, 253, 0.2)", "rgba(31, 122, 61, 0.25)"],
+        ["#0d6efd", "#1f7a3d"]
+      )
+    );
   });
 </script>
 {% endblock %}

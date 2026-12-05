@@ -1,16 +1,111 @@
 {% extends "user/base_user.html" %}
 {% load static %}
 {% block title %}Smart Agriculture Farming{% endblock %}
-{% block page_messages %}{% endblock %}
 {% block content %}
+<style>
+  :root {
+    --agri-primary: #1f7a3d;
+    --agri-primary-dark: #155c2d;
+    --agri-bg: #f7fcf8;
+    --agri-soft: #eaf6ee;
+  }
+
+  .text-agri {
+    color: var(--agri-primary) !important;
+  }
+
+  .bg-agri-soft {
+    background-color: var(--agri-soft) !important;
+  }
+
+  .btn-agri {
+    background-color: var(--agri-primary);
+    border-color: var(--agri-primary);
+    color: #fff;
+  }
+
+  .btn-agri:hover,
+  .btn-agri:focus {
+    background-color: var(--agri-primary-dark);
+    border-color: var(--agri-primary-dark);
+    color: #fff;
+  }
+
+  /* Hero Carousel */
+  .hero-slide-img {
+    height: 76vh;
+    min-height: 460px;
+    max-height: 720px;
+    object-fit: cover;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      120deg,
+      rgba(13, 44, 24, 0.82) 0%,
+      rgba(21, 92, 45, 0.56) 55%,
+      rgba(13, 44, 24, 0.42) 100%
+    );
+  }
+
+  .hero-glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .hero-control-btn {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .hero-control-btn:hover {
+    background: rgba(31, 122, 61, 0.85);
+    transform: scale(1.06);
+  }
+
+  /* Feature Cards */
+  .feature-card {
+    border: 1px solid #e4efe7;
+    box-shadow: 0 4px 16px rgba(0, 40, 0, 0.04);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(21, 92, 45, 0.1);
+    border-color: #bfe0ca;
+  }
+
+  .feature-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .step-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+</style>
+
 <!-- Hero Carousel -->
-<!-- Using vw-100 and position-relative to ensure full width -->
 <div
   id="header-carousel"
-  class="carousel slide carousel-fade mb-5 w-100 position-relative"
+  class="carousel slide carousel-fade w-100 position-relative"
   data-bs-ride="carousel"
 >
-  <div class="carousel-indicators">
+  <div class="carousel-indicators mb-4">
     <button
       type="button"
       data-bs-target="#header-carousel"
@@ -29,46 +124,45 @@
 
   <div class="carousel-inner w-100">
     <!-- Slide 1 -->
-    <div class="carousel-item active">
-      <!-- vh-100 sets the height, object-fit-cover handles image scaling -->
+    <div class="carousel-item active position-relative">
       <img
         src="{% static 'user/img/1.jpg' %}"
-        class="d-block w-100 object-fit-cover"
-        style="height: 70vh; min-height: 400px"
+        class="d-block w-100 hero-slide-img"
         alt="Farmers working in a green field"
       />
-
-      <!-- Soft green overlay using bg-success and opacity -->
       <div
-        class="carousel-caption d-flex align-items-center justify-content-center bg-success bg-opacity-25"
-        style="backdrop-filter: blur(2px)"
+        class="hero-scrim position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
       >
         <div class="container">
           <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-              <!-- Glassmorphism box via standard Bootstrap rounded, border, shadow, and inline background -->
-              <div
-                class="bg-white bg-opacity-10 rounded-4 border border-1 border-white border-opacity-25 shadow-lg p-4 p-md-5"
-              >
+            <div class="col-lg-8 col-xl-7 text-center">
+              <div class="hero-glass rounded-4 p-4 p-md-5 shadow-lg">
                 <span
-                  class="badge bg-white text-success mb-3 px-3 py-2 rounded-pill fw-semibold shadow-sm"
+                  class="badge bg-white text-agri mb-3 px-3 py-2 rounded-pill fw-semibold shadow-sm"
                 >
-                  <i class="bi bi-leaf me-1"></i> Smart Agriculture
+                  <i class="bi bi-leaf-fill me-1"></i> Smart Agriculture
                 </span>
                 <h1 class="display-4 fw-bold text-white mb-3">
                   Welcome, Farmers!
                 </h1>
-                <p class="text-white mb-4 d-none d-md-block fs-5">
+                <p class="text-white text-opacity-90 mb-4 fs-5">
                   Smarter insights, healthier crops, and better yields — all in
                   one place.
                 </p>
-                <a
-                  class="btn btn-light text-success btn-lg px-5 rounded-pill shadow fw-bold"
-                  href="#learn-more"
-                >
-                  Learn More
-                  <i class="bi bi-arrow-right ms-2"></i>
-                </a>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                  <a
+                    class="btn btn-light text-agri btn-lg px-4 rounded-pill shadow fw-bold"
+                    href="#learn-more"
+                  >
+                    Explore Features <i class="bi bi-arrow-right ms-2"></i>
+                  </a>
+                  <a
+                    class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold"
+                    href="#how-it-works"
+                  >
+                    How It Works
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -77,43 +171,45 @@
     </div>
 
     <!-- Slide 2 -->
-    <div class="carousel-item">
+    <div class="carousel-item position-relative">
       <img
         src="{% static 'user/img/22.jpg' %}"
-        class="d-block w-100 object-fit-cover"
-        style="height: 70vh; min-height: 400px"
+        class="d-block w-100 hero-slide-img"
         alt="Modern smart farming technology"
       />
-
       <div
-        class="carousel-caption d-flex align-items-center justify-content-center bg-success bg-opacity-25"
-        style="backdrop-filter: blur(2px)"
+        class="hero-scrim position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
       >
         <div class="container">
           <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-              <div
-                class="bg-white bg-opacity-10 rounded-4 border border-1 border-white border-opacity-25 shadow-lg p-4 p-md-5"
-              >
+            <div class="col-lg-8 col-xl-7 text-center">
+              <div class="hero-glass rounded-4 p-4 p-md-5 shadow-lg">
                 <span
-                  class="badge bg-white text-success mb-3 px-3 py-2 rounded-pill fw-semibold shadow-sm"
+                  class="badge bg-white text-agri mb-3 px-3 py-2 rounded-pill fw-semibold shadow-sm"
                 >
                   <i class="bi bi-graph-up-arrow me-1"></i> Grow Smarter
                 </span>
                 <h1 class="display-4 fw-bold text-white mb-3">
-                  Welcome, Farmers!
+                  Data-Driven Farming
                 </h1>
-                <p class="text-white mb-4 d-none d-md-block fs-5">
-                  Data-driven decisions for a more productive and sustainable
-                  harvest.
+                <p class="text-white text-opacity-90 mb-4 fs-5">
+                  Make confident crop, fertilizer, and disease management
+                  decisions for a sustainable harvest.
                 </p>
-                <a
-                  class="btn btn-light text-success btn-lg px-5 rounded-pill shadow fw-bold"
-                  href="#learn-more"
-                >
-                  Learn More
-                  <i class="bi bi-arrow-right ms-2"></i>
-                </a>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                  <a
+                    class="btn btn-light text-agri btn-lg px-4 rounded-pill shadow fw-bold"
+                    href="#learn-more"
+                  >
+                    Explore Features <i class="bi bi-arrow-right ms-2"></i>
+                  </a>
+                  <a
+                    class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold"
+                    href="#how-it-works"
+                  >
+                    How It Works
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -124,86 +220,181 @@
 
   <!-- Controls -->
   <button
-    class="carousel-control-prev w-auto px-4"
+    class="carousel-control-prev w-auto px-3 px-md-4"
     type="button"
     data-bs-target="#header-carousel"
     data-bs-slide="prev"
   >
     <span
-      class="carousel-control-prev-icon bg-dark rounded-circle p-4 border border-2 border-white"
-      aria-hidden="true"
-    ></span>
+      class="hero-control-btn rounded-circle d-flex align-items-center justify-content-center text-white"
+    >
+      <i class="bi bi-chevron-left fs-5"></i>
+    </span>
     <span class="visually-hidden">Previous</span>
   </button>
   <button
-    class="carousel-control-next w-auto px-4"
+    class="carousel-control-next w-auto px-3 px-md-4"
     type="button"
     data-bs-target="#header-carousel"
     data-bs-slide="next"
   >
     <span
-      class="carousel-control-next-icon bg-dark rounded-circle p-4 border border-2 border-white"
-      aria-hidden="true"
-    ></span>
+      class="hero-control-btn rounded-circle d-flex align-items-center justify-content-center text-white"
+    >
+      <i class="bi bi-chevron-right fs-5"></i>
+    </span>
     <span class="visually-hidden">Next</span>
   </button>
 </div>
 
 <!-- Features Section -->
-<section id="learn-more" class="container py-5 mb-5">
-  <div class="text-center mb-5">
-    <h2 class="fw-bold text-success">Why Choose Smart Farming?</h2>
-    <p class="text-muted">
-      Empowering farmers with modern technology for a better future.
-    </p>
+<section id="learn-more" class="py-5" style="background-color: var(--agri-bg)">
+  <div class="container py-4">
+    <div class="text-center mx-auto mb-5" style="max-width: 640px">
+      <span
+        class="badge bg-agri-soft text-agri rounded-pill px-3 py-2 fw-semibold mb-2"
+      >
+        <i class="bi bi-stars me-1"></i> Platform Capabilities
+      </span>
+      <h2 class="fw-bold text-dark mb-2">Why Choose Smart Farming?</h2>
+      <p class="text-muted mb-0">
+        Empowering farmers with practical, AI-powered tools for healthier fields
+        and stronger harvests.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card feature-card h-100 rounded-4 bg-white">
+          <div
+            class="card-body p-4 text-center d-flex flex-column align-items-center"
+          >
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center bg-agri-soft text-agri rounded-4 mb-3"
+            >
+              <i class="bi bi-droplet-half fs-3"></i>
+            </div>
+            <h3 class="h5 card-title fw-bold text-dark mb-2">
+              Smart Irrigation
+            </h3>
+            <p class="card-text text-muted mb-0">
+              Optimize water usage with sensor-driven recommendations to
+              conserve resources and protect soil health.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card feature-card h-100 rounded-4 bg-white">
+          <div
+            class="card-body p-4 text-center d-flex flex-column align-items-center"
+          >
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center bg-agri-soft text-agri rounded-4 mb-3"
+            >
+              <i class="bi bi-bar-chart-line fs-3"></i>
+            </div>
+            <h3 class="h5 card-title fw-bold text-dark mb-2">
+              Yield Analytics
+            </h3>
+            <p class="card-text text-muted mb-0">
+              Track crop performance and soil nutrients to make informed
+              decisions that maximize seasonal output.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card feature-card h-100 rounded-4 bg-white">
+          <div
+            class="card-body p-4 text-center d-flex flex-column align-items-center"
+          >
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center bg-agri-soft text-agri rounded-4 mb-3"
+            >
+              <i class="bi bi-shield-check fs-3"></i>
+            </div>
+            <h3 class="h5 card-title fw-bold text-dark mb-2">Crop Health</h3>
+            <p class="card-text text-muted mb-0">
+              Detect leaf diseases early with computer vision so you can act
+              quickly and protect your harvest.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="row g-4">
-    <div class="col-md-4">
-      <div class="card h-100 border-0 shadow-sm rounded-4">
-        <div class="card-body p-4 text-center">
-          <div
-            class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-3"
-            style="width: 64px; height: 64px"
+</section>
+
+<!-- How It Works Section -->
+<section id="how-it-works" class="py-5 bg-white border-top border-light-subtle">
+  <div class="container py-4">
+    <div class="text-center mx-auto mb-5" style="max-width: 600px">
+      <span
+        class="badge bg-agri-soft text-agri rounded-pill px-3 py-2 fw-semibold mb-2"
+      >
+        <i class="bi bi-lightning-charge-fill me-1"></i> Simple Workflow
+      </span>
+      <h2 class="fw-bold text-dark mb-2">How It Works</h2>
+      <p class="text-muted mb-0">
+        Go from field observations to actionable recommendations in three quick
+        steps.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div
+          class="p-4 rounded-4 h-100"
+          style="background-color: var(--agri-bg); border: 1px solid #e4efe7"
+        >
+          <span
+            class="step-badge rounded-circle bg-agri-soft text-agri fw-bold d-inline-flex align-items-center justify-content-center mb-3"
           >
-            <i class="bi bi-droplet-half text-success fs-3"></i>
-          </div>
-          <h5 class="card-title fw-bold">Smart Irrigation</h5>
-          <p class="card-text text-muted mb-0">
-            Optimize water usage with sensor-driven recommendations to save
-            resources.
+            1
+          </span>
+          <h3 class="h6 fw-bold text-dark mb-2">Enter Field Details</h3>
+          <p class="small text-muted mb-0">
+            Provide soil nutrients, weather conditions, or upload a crop leaf
+            image from your farm.
           </p>
         </div>
       </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card h-100 border-0 shadow-sm rounded-4">
-        <div class="card-body p-4 text-center">
-          <div
-            class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-3"
-            style="width: 64px; height: 64px"
+
+      <div class="col-md-4">
+        <div
+          class="p-4 rounded-4 h-100"
+          style="background-color: var(--agri-bg); border: 1px solid #e4efe7"
+        >
+          <span
+            class="step-badge rounded-circle bg-agri-soft text-agri fw-bold d-inline-flex align-items-center justify-content-center mb-3"
           >
-            <i class="bi bi-bar-chart-line text-success fs-3"></i>
-          </div>
-          <h5 class="card-title fw-bold">Yield Analytics</h5>
-          <p class="card-text text-muted mb-0">
-            Track crop performance and make informed decisions to maximize
-            output.
+            2
+          </span>
+          <h3 class="h6 fw-bold text-dark mb-2">AI Model Analysis</h3>
+          <p class="small text-muted mb-0">
+            Our trained machine learning and vision models evaluate your inputs
+            in seconds.
           </p>
         </div>
       </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card h-100 border-0 shadow-sm rounded-4">
-        <div class="card-body p-4 text-center">
-          <div
-            class="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle mb-3"
-            style="width: 64px; height: 64px"
+
+      <div class="col-md-4">
+        <div
+          class="p-4 rounded-4 h-100"
+          style="background-color: var(--agri-bg); border: 1px solid #e4efe7"
+        >
+          <span
+            class="step-badge rounded-circle bg-agri-soft text-agri fw-bold d-inline-flex align-items-center justify-content-center mb-3"
           >
-            <i class="bi bi-shield-check text-success fs-3"></i>
-          </div>
-          <h5 class="card-title fw-bold">Crop Health</h5>
-          <p class="card-text text-muted mb-0">
-            Early detection and alerts to protect your harvest from diseases.
+            3
+          </span>
+          <h3 class="h6 fw-bold text-dark mb-2">Get Clear Guidance</h3>
+          <p class="small text-muted mb-0">
+            Receive tailored crop, fertilizer, or disease treatment insights
+            ready for action.
           </p>
         </div>
       </div>

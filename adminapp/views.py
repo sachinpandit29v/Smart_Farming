@@ -24,14 +24,15 @@ from adminapp.models import *
 # ============================================================
 
 def admin_dashboard(request):
+    if not request.session.get("admin_authenticated"):
+        return redirect("user_admin")
+
     all_users_count = UserDetails.objects.count()
-    pending_users_count = UserDetails.objects.filter(user_status='pending').count()
     rejected_users_count = UserDetails.objects.filter(user_status='Rejected').count()
     accepted_users_count = UserDetails.objects.filter(user_status='Accepted').count()
 
     context = {
         'total_users': all_users_count,
-        'pending_users': pending_users_count,
         'rejected_users': rejected_users_count,
         'accepted_users': accepted_users_count,
     }
@@ -39,17 +40,13 @@ def admin_dashboard(request):
 
 
 def adminlogout(request):
-    return redirect('admin_login')
+    request.session.pop("admin_authenticated", None)
+    return redirect("user_admin")
 
 
 # ============================================================
 # User Management
 # ============================================================
-
-def pending_users(request):
-    users = UserDetails.objects.filter(user_status="pending")
-    return render(request, 'admin/admin-pendingusers.html', {"u": users})
-
 
 def all_users(request):
     users = UserDetails.objects.all().order_by('-user_id')
@@ -57,22 +54,6 @@ def all_users(request):
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
     return render(request, 'admin/admin-allusers.html', {'all': page_obj})
-
-
-def accept_user(request, id):
-    user = get_object_or_404(UserDetails, user_id=id)
-    user.user_status = "Accepted"
-    user.save()
-    messages.success(request, "User accepted successfully")
-    return redirect("pending_users")
-
-
-def reject_user(request, id):
-    user = get_object_or_404(UserDetails, user_id=id)
-    user.user_status = "Rejected"
-    user.save()
-    messages.warning(request, "User rejected")
-    return redirect("pending_users")
 
 
 def delete_user(request, id):
@@ -84,14 +65,6 @@ def delete_user(request, id):
 
 # Backward-compatible names used by existing URL routes
 delete_User = delete_user
-
-
-def Admin_Accept_Button(request, x):
-    return accept_user(request, x)
-
-
-def Admin_Reject_Btn(request, x):
-    return reject_user(request, x)
 
 
 def Change_Status(request, id):
@@ -106,58 +79,6 @@ def Change_Status(request, id):
     user.save()
     messages.success(request, "Status changed successfully")
     return redirect("all_users")
-
-
-# ============================================================
-# Dataset Management
-# ============================================================
-
-def upload_dataset(request):
-    if request.method == 'POST' and 'data_file' in request.FILES:
-        file = request.FILES['data_file']
-        file_size = f"{round(file.size / 1024, 2)} kb"
-        Upload_dataset_model.objects.create(File_size=file_size, Dataset=file)
-        messages.success(request, 'Dataset uploaded successfully')
-    return render(request, 'admin/admin-uploaddataset.html')
-
-
-def viewdataset(request):
-    dataset = Upload_dataset_model.objects.all().order_by('-id')
-    paginator = Paginator(dataset, 5)
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
-    return render(request, 'admin/admin-viewdataset.html', {
-        'data': dataset,
-        'user': page_obj
-    })
-
-
-def view_view(request):
-    data = Upload_dataset_model.objects.last()
-    if not data:
-        messages.error(request, "No dataset uploaded yet.")
-        return redirect('viewdataset')
-
-    try:
-        file_path = f'./media/{data.Dataset}'
-        df = pd.read_csv(file_path)
-        table = df.to_html(table_id='data_table', classes='table table-striped')
-        return render(request, 'admin/admin-view-view.html', {'t': table})
-    except Exception as e:
-        messages.error(request, f"Error reading dataset: {e}")
-        return redirect('viewdataset')
-
-
-def delete_dataset(request, id):
-    dataset = get_object_or_404(Upload_dataset_model, user_id=id)
-    dataset.delete()
-    messages.warning(request, 'Dataset deleted')
-    return redirect('viewdataset')
-
-
-def admin_dataset_btn(request):
-    messages.success(request, 'Dataset Total: 6442 files uploaded successfully')
-    return redirect('admin_uploaddataset')
 
 
 # ============================================================
@@ -287,7 +208,7 @@ def admin_graph(request):
 
 
 def user_feedbacks(request):
-    feed = UserFeedbackModels.objects.all().order_by('-star_Date')
+    feed = UserFeedbackModels.objects.all().order_by('-star_date')
     return render(request, 'admin/admin-feedbacks.html', {'back': feed})
 
 
@@ -297,12 +218,11 @@ def user_sentiment(request):
 
 
 def user_graph(request):
-    # Note: still using old field name "sentment" — change to "sentiment" after you fix models
     context = {
-        'vp': UserFeedbackModels.objects.filter(sentment='very positive').count(),
-        'p': UserFeedbackModels.objects.filter(sentment='positive').count(),
-        'n': UserFeedbackModels.objects.filter(sentment='negative').count(),
-        'vn': UserFeedbackModels.objects.filter(sentment='very negative').count(),
-        'ne': UserFeedbackModels.objects.filter(sentment='neutral').count(),
+        'vp': UserFeedbackModels.objects.filter(sentiment='very positive').count(),
+        'p': UserFeedbackModels.objects.filter(sentiment='positive').count(),
+        'n': UserFeedbackModels.objects.filter(sentiment='negative').count(),
+        'vn': UserFeedbackModels.objects.filter(sentiment='very negative').count(),
+        'ne': UserFeedbackModels.objects.filter(sentiment='neutral').count(),
     }
     return render(request, 'admin/admin-feedback-graph.html', context)

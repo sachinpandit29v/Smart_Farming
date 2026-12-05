@@ -2,15 +2,6 @@ from django.db import models
 
 # Create your models here.
 
-class Upload_dataset_model(models.Model):
-    user_id = models.AutoField(primary_key = True)
-    Dataset = models.FileField(null=True)
-    File_size = models.CharField(max_length = 100) 
-    Date_Time = models.DateTimeField(auto_now = True)
-    
-    class Meta:
-        db_table = 'upload_dataset'
-
 class RF(models.Model):
     RF_ID = models.AutoField(primary_key = True)
     Accuracy = models.FloatField(max_length = 100)

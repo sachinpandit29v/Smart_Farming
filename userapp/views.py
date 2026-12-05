@@ -98,7 +98,8 @@ def user_register(request):
             user_email=email,
             user_password=password,   # Note: In real projects, hash the password!
             user_contact=contact,
-            user_image=profile
+            user_image=profile,
+            user_status="Accepted",
         )
         messages.success(request, "Registration successful! Please login.")
         return redirect("user_login")
@@ -115,14 +116,12 @@ def user_login(request):
             user = UserDetails.objects.get(user_email=email)
 
             if user.user_password == password:
-                if user.user_status == 'Accepted':
+                if (user.user_status or "").casefold() == "rejected":
+                    messages.warning(request, 'Your account has been rejected.')
+                else:
                     request.session['user_id'] = user.user_id
                     messages.success(request, 'Login successful')
                     return redirect('user_dashboard')
-                elif user.user_status == 'Rejected':
-                    messages.warning(request, 'Your account has been rejected.')
-                else:
-                    messages.info(request, 'Your account is pending approval.')
             else:
                 messages.error(request, 'Incorrect password.')
 
@@ -155,23 +154,34 @@ def userlogout(request):
 
 
 def user_admin(request):
+    if request.session.get("admin_authenticated"):
+        return redirect("admin_dashboard")
+
     if request.method == "POST":
-        admin_email = request.POST.get("admin_email")
+        admin_email = (request.POST.get("admin_email") or "").strip()
         admin_password = request.POST.get("admin_password")
-        configured_email = os.getenv("ADMIN_LOGIN_EMAIL", "")
+        configured_email = os.getenv("ADMIN_LOGIN_EMAIL", "").strip()
         configured_password = os.getenv("ADMIN_LOGIN_PASSWORD", "")
 
+        if not configured_email or not configured_password:
+            messages.error(
+                request,
+                "Admin login is not configured. Set ADMIN_LOGIN_EMAIL and "
+                "ADMIN_LOGIN_PASSWORD in your .env file, then restart the server.",
+            )
+            return redirect("user_admin")
+
         if (
-            configured_email
-            and configured_password
-            and admin_email == configured_email
+            admin_email.casefold() == configured_email.casefold()
             and admin_password == configured_password
         ):
+            request.session.flush()
+            request.session["admin_authenticated"] = True
             messages.success(request, 'Login successful')
             return redirect("admin_dashboard")
-        else:
-            messages.error(request, "Login credentials were incorrect.")
-            return redirect("user_admin")
+
+        messages.error(request, "Login credentials were incorrect.")
+        return redirect("user_admin")
 
     return render(request, 'user/admin.html')
 
@@ -186,19 +196,9 @@ def user_dashboard(request):
         return redirect('user_login')
 
     user = UserDetails.objects.get(user_id=user_id)
-    profile_fields = (
-        user.user_username,
-        user.user_email,
-        user.user_contact,
-        user.user_image,
-    )
-    profile_completeness = round(
-        sum(bool(value) for value in profile_fields) / len(profile_fields) * 100
-    )
 
     return render(request, 'user/user-dashboard.html', {
         'la': user,
-        'profile_completeness': profile_completeness,
     })
 
 

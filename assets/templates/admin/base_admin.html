@@ -1,9 +1,8 @@
 {% load static %}
 <!doctype html>
-<html class="no-js" lang="en">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Smart Agriculture administration" />
     <title>{% block title %}Admin | Smart Agriculture{% endblock %}</title>
@@ -13,301 +12,428 @@
       href="{% static 'admin/favicon.ico' %}"
       type="image/x-icon"
     />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css?family=Nunito+Sans:300,400,600,700,800"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3 & Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.5.0/css/all.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/icon-kit@1.0.0/dist/css/iconkit.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/ionicons@4.4.6/dist/css/ionicons.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/perfect-scrollbar@1.4.0/css/perfect-scrollbar.css"
-    />
-    {% block plugin_styles %}
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/datatables.net-bs4@1.10.19/css/dataTables.bootstrap4.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/jvectormap@2.0.4/jquery-jvectormap.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4@5.1.2/build/css/tempusdominus-bootstrap-4.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/weather-icons@1.3.2/css/weather-icons.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/c3@0.6.8/c3.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/assets/owl.carousel.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/owl.carousel@2.3.4/dist/assets/owl.theme.default.css"
-    />
-    {% endblock %}
-    <link rel="stylesheet" href="{% static 'admin/dist/css/theme.min.css' %}" />
-    <script src="{% static 'admin/src/js/vendor/modernizr-2.8.3.min.js' %}"></script>
-    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
-    {% block extra_head %}{% endblock %}
+
+    {% block plugin_styles %}{% endblock %} {% block extra_head %}{% endblock %}
+
+    <style>
+      :root {
+        --agri-primary: #1f7a3d;
+        --agri-primary-dark: #155c2d;
+        --agri-bg: #f7fcf8;
+        --agri-soft: #eaf6ee;
+        --sidebar-width: 264px;
+      }
+
+      body {
+        font-family:
+          "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--agri-bg);
+        color: #1e293b;
+      }
+
+      /* Hide scrollbars while preserving page and element scrolling. */
+      html,
+      body,
+      * {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar,
+      *::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+      }
+
+      /* Sidebar */
+      .app-sidebar {
+        width: var(--sidebar-width);
+        flex-shrink: 0;
+        background: linear-gradient(180deg, #163d24 0%, #112e1b 100%);
+        color: #e2e8f0;
+      }
+
+      .sidebar-brand {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .brand-icon {
+        width: 38px;
+        height: 38px;
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #86efac;
+      }
+
+      .nav-section-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(226, 232, 240, 0.55);
+        padding: 1rem 1rem 0.4rem;
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 1rem;
+        margin: 0.15rem 0.75rem;
+        border-radius: 0.65rem;
+        color: rgba(241, 245, 249, 0.82);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.92rem;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .sidebar-link:hover {
+        background-color: rgba(255, 255, 255, 0.09);
+        color: #ffffff;
+      }
+
+      .sidebar-link.active {
+        background-color: var(--agri-primary);
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      }
+
+      .sidebar-link i {
+        font-size: 1.05rem;
+        width: 20px;
+        text-align: center;
+      }
+
+      /* Main Area */
+      .app-main {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .app-topbar {
+        background-color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid #e2efe5;
+        z-index: 1020;
+      }
+
+      .topbar-btn {
+        width: 38px;
+        height: 38px;
+        border: 1px solid #e2efe5;
+        background-color: #fff;
+        color: #334155;
+        transition:
+          background-color 0.15s ease,
+          color 0.15s ease;
+      }
+
+      .topbar-btn:hover {
+        background-color: var(--agri-soft);
+        color: var(--agri-primary);
+      }
+
+      .app-footer {
+        margin-top: auto;
+        background-color: #ffffff;
+        border-top: 1px solid #e6efe8;
+        font-size: 0.85rem;
+        color: #64748b;
+      }
+    </style>
   </head>
 
   <body>
-    {% if messages %} {% for message in messages %}
-    <script>
-      swal({
-        title:
-          "{% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}Success{% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}Warning{% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}Error{% else %}Info{% endif %}",
-        text: "{{ message|escapejs }}",
-        icon: "{% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}success{% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}warning{% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}error{% else %}info{% endif %}",
-        button: "OK",
-      });
-    </script>
-    {% endfor %} {% endif %}
+    {% with current_url=request.resolver_match.url_name %}
+    <div class="app-shell">
+      <!-- Desktop Sidebar -->
+      <aside
+        class="app-sidebar d-none d-lg-flex flex-column"
+        aria-label="Admin navigation"
+      >
+        <div class="sidebar-brand p-3 d-flex align-items-center gap-3">
+          <span
+            class="brand-icon rounded-3 d-flex align-items-center justify-content-center"
+          >
+            <i class="bi bi-sprout fs-5"></i>
+          </span>
+          <div>
+            <a
+              href="{% url 'admin_dashboard' %}"
+              class="text-white text-decoration-none fw-bold d-block lh-sm"
+            >
+              Smart Agriculture
+            </a>
+            <small class="text-white-50" style="font-size: 0.72rem"
+              >Admin Portal</small
+            >
+          </div>
+        </div>
 
-    <div class="wrapper">
-      <header class="header-top" header-theme="light">
-        <div class="container-fluid">
-          <div class="d-flex justify-content-between">
-            <div class="top-menu d-flex align-items-center">
+        <nav class="flex-grow-1 overflow-y-auto py-2">
+          <div class="nav-section-label">Dashboard</div>
+          <a
+            href="{% url 'admin_dashboard' %}"
+            class="sidebar-link {% if current_url == 'admin_dashboard' %}active{% endif %}"
+          >
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <div class="nav-section-label">User Management</div>
+          <a
+            href="{% url 'all_users' %}"
+            class="sidebar-link {% if current_url == 'all_users' %}active{% endif %}"
+          >
+            <i class="bi bi-people-fill"></i>
+            <span>All Users</span>
+          </a>
+
+          <div class="nav-section-label">Algorithms</div>
+          <a
+            href="{% url 'Randomalgo' %}"
+            class="sidebar-link {% if current_url == 'Randomalgo' %}active{% endif %}"
+          >
+            <i class="bi bi-cpu-fill"></i>
+            <span>Random Forest</span>
+          </a>
+
+          <div class="nav-section-label">Reports & Comparison</div>
+          <a
+            href="{% url 'admin_graph' %}"
+            class="sidebar-link {% if current_url == 'admin_graph' %}active{% endif %}"
+          >
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <span>Model Reports</span>
+          </a>
+
+          <div class="nav-section-label">User Feedback</div>
+          <a
+            href="{% url 'user_feedbacks' %}"
+            class="sidebar-link {% if current_url == 'user_feedbacks' %}active{% endif %}"
+          >
+            <i class="bi bi-chat-square-text-fill"></i>
+            <span>Feedbacks</span>
+          </a>
+          <a
+            href="{% url 'user_sentiment' %}"
+            class="sidebar-link {% if current_url == 'user_sentiment' %}active{% endif %}"
+          >
+            <i class="bi bi-activity"></i>
+            <span>Sentiment Analysis</span>
+          </a>
+          <a
+            href="{% url 'user_graph' %}"
+            class="sidebar-link {% if current_url == 'user_graph' %}active{% endif %}"
+          >
+            <i class="bi bi-pie-chart-fill"></i>
+            <span>Feedback Graph</span>
+          </a>
+        </nav>
+
+      </aside>
+
+      <!-- Mobile Offcanvas Sidebar -->
+      <div
+        class="offcanvas offcanvas-start app-sidebar d-lg-none"
+        tabindex="-1"
+        id="mobileSidebar"
+        aria-labelledby="mobileSidebarLabel"
+      >
+        <div class="offcanvas-header sidebar-brand">
+          <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+            <span
+              class="brand-icon rounded-3 d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-sprout fs-5"></i>
+            </span>
+            <span class="fw-bold text-white">Smart Agriculture</span>
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="offcanvas-body p-0 py-2">
+          <div class="nav-section-label">Dashboard</div>
+          <a
+            href="{% url 'admin_dashboard' %}"
+            class="sidebar-link {% if current_url == 'admin_dashboard' %}active{% endif %}"
+          >
+            <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+          </a>
+
+          <div class="nav-section-label">User Management</div>
+          <a
+            href="{% url 'all_users' %}"
+            class="sidebar-link {% if current_url == 'all_users' %}active{% endif %}"
+          >
+            <i class="bi bi-people-fill"></i><span>All Users</span>
+          </a>
+
+          <div class="nav-section-label">Algorithms</div>
+          <a
+            href="{% url 'Randomalgo' %}"
+            class="sidebar-link {% if current_url == 'Randomalgo' %}active{% endif %}"
+          >
+            <i class="bi bi-cpu-fill"></i><span>Random Forest</span>
+          </a>
+
+          <div class="nav-section-label">Reports & Comparison</div>
+          <a
+            href="{% url 'admin_graph' %}"
+            class="sidebar-link {% if current_url == 'admin_graph' %}active{% endif %}"
+          >
+            <i class="bi bi-bar-chart-line-fill"></i><span>Model Reports</span>
+          </a>
+
+          <div class="nav-section-label">User Feedback</div>
+          <a
+            href="{% url 'user_feedbacks' %}"
+            class="sidebar-link {% if current_url == 'user_feedbacks' %}active{% endif %}"
+          >
+            <i class="bi bi-chat-square-text-fill"></i><span>Feedbacks</span>
+          </a>
+          <a
+            href="{% url 'user_sentiment' %}"
+            class="sidebar-link {% if current_url == 'user_sentiment' %}active{% endif %}"
+          >
+            <i class="bi bi-activity"></i><span>Sentiment Analysis</span>
+          </a>
+          <a
+            href="{% url 'user_graph' %}"
+            class="sidebar-link {% if current_url == 'user_graph' %}active{% endif %}"
+          >
+            <i class="bi bi-pie-chart-fill"></i><span>Feedback Graph</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Column -->
+      <div class="app-main">
+        <!-- Sticky Topbar -->
+        <header class="app-topbar sticky-top px-3 px-md-4 py-2">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
               <button
                 type="button"
-                class="btn-icon mobile-nav-toggle d-lg-none"
+                class="btn topbar-btn rounded-3 d-lg-none d-flex align-items-center justify-content-center"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#mobileSidebar"
                 aria-label="Toggle navigation"
               >
-                <span></span>
+                <i class="bi bi-list fs-5"></i>
               </button>
+
               <button
                 type="button"
                 id="navbar-fullscreen"
-                class="nav-link"
+                class="btn topbar-btn rounded-3 d-flex align-items-center justify-content-center"
                 aria-label="Toggle fullscreen"
+                title="Toggle fullscreen"
               >
-                <i class="ik ik-maximize"></i>
+                <i class="bi bi-arrows-fullscreen"></i>
               </button>
             </div>
-            <div class="top-menu d-flex align-items-center">
-              <div class="dropdown">
-                <a
-                  class="dropdown-toggle"
-                  href="#"
-                  id="userDropdown"
-                  role="button"
-                  data-toggle="dropdown"
-                  aria-haspopup="true"
-                  aria-expanded="false"
-                >
-                  <img
-                    class="avatar rounded-circle"
-                    src="{% static 'admin/img/fig1.jpg' %}"
-                    alt="Admin profile"
-                    width="40"
-                    height="40"
-                  />
-                </a>
-                <div
-                  class="dropdown-menu dropdown-menu-right"
-                  aria-labelledby="userDropdown"
-                >
-                  <a class="dropdown-item" href="{% url 'user_index' %}"
-                    ><i class="ik ik-power dropdown-icon"></i> Logout</a
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
 
-      <div class="page-wrap">
-        <div class="app-sidebar colored">
-          <div class="sidebar-header">
-            <a class="header-brand" href="{% url 'admin_dashboard' %}">
-              <span class="text">Smart Agriculture</span>
+            <a
+              href="{% url 'adminlogout' %}"
+              class="btn btn-outline-danger rounded-3 px-3 py-2 fw-semibold d-flex align-items-center gap-2"
+            >
+              <i class="bi bi-box-arrow-right"></i>
+              <span>Logout</span>
             </a>
+          </div>
+        </header>
+
+        {% if messages %}
+        <div class="container-fluid px-3 px-md-4 pt-3" aria-live="polite">
+          {% for message in messages %}
+          <div
+            class="alert {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}alert-success{% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}alert-warning{% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-danger{% else %}alert-info{% endif %} alert-dismissible fade show rounded-3 border-0 shadow-sm d-flex align-items-center gap-2"
+            role="alert"
+          >
+            <i
+              class="bi {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}bi-check-circle-fill{% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}bi-exclamation-triangle-fill{% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}bi-exclamation-octagon-fill{% else %}bi-info-circle-fill{% endif %}"
+              aria-hidden="true"
+            ></i>
+            <div class="flex-grow-1">{{ message }}</div>
             <button
               type="button"
-              class="nav-toggle"
-              aria-label="Collapse navigation"
-            >
-              <i
-                data-toggle="expanded"
-                class="ik ik-toggle-right toggle-icon"
-              ></i>
-            </button>
-            <button
-              id="sidebarClose"
-              class="nav-close"
-              aria-label="Close navigation"
-            >
-              <i class="ik ik-x"></i>
-            </button>
+              class="btn-close"
+              data-bs-dismiss="alert"
+              aria-label="Close"
+            ></button>
           </div>
-
-          {% with current_url=request.resolver_match.url_name %}
-          <div class="sidebar-content">
-            <div class="nav-container">
-              <nav
-                id="main-menu-navigation"
-                class="navigation-main"
-                aria-label="Admin navigation"
-              >
-                <!-- ================= DASHBOARD ================= -->
-                <div class="nav-lavel">Dashboard</div>
-                <div
-                  class="nav-item {% if current_url == 'admin_dashboard' %}active{% endif %}"
-                >
-                  <a href="{% url 'admin_dashboard' %}">
-                    <i class="ik ik-bar-chart-2"></i><span>Dashboard</span>
-                  </a>
-                </div>
-
-                <!-- ================= USER MANAGEMENT ================= -->
-                <div class="nav-lavel">User Management</div>
-                <div
-                  class="nav-item {% if current_url == 'pending_users' %}active{% endif %}"
-                >
-                  <a href="{% url 'pending_users' %}">
-                    <i class="ik ik-user-check"></i><span>Pending Users</span>
-                  </a>
-                </div>
-                <div
-                  class="nav-item {% if current_url == 'all_users' %}active{% endif %}"
-                >
-                  <a href="{% url 'all_users' %}">
-                    <i class="ik ik-users"></i><span>All Users</span>
-                  </a>
-                </div>
-
-                <!-- ================= DATASET ================= -->
-                <div class="nav-lavel">Dataset</div>
-                <div
-                  class="nav-item {% if current_url == 'upload_dataset' %}active{% endif %}"
-                >
-                  <a href="{% url 'upload_dataset' %}">
-                    <i class="ik ik-upload-cloud"></i
-                    ><span>Upload Dataset</span>
-                  </a>
-                </div>
-                <div
-                  class="nav-item {% if current_url == 'viewdataset' %}active{% endif %}"
-                >
-                  <a href="{% url 'viewdataset' %}">
-                    <i class="ik ik-database"></i><span>View Dataset</span>
-                  </a>
-                </div>
-
-                <!-- ================= ALGORITHMS ================= -->
-                <div class="nav-lavel">Algorithms</div>
-                <div
-                  class="nav-item {% if current_url == 'Randomalgo' %}active{% endif %}"
-                >
-                  <a href="{% url 'Randomalgo' %}">
-                    <i class="ik ik-cpu"></i><span>Random Forest</span>
-                  </a>
-                </div>
-                <!-- ================= REPORTS ================= -->
-                <div class="nav-lavel">Reports &amp; Comparison</div>
-                <div
-                  class="nav-item {% if current_url == 'admin_graph' %}active{% endif %}"
-                >
-                  <a href="{% url 'admin_graph' %}">
-                    <i class="ik ik-bar-chart-2"></i><span>Model Reports</span>
-                  </a>
-                </div>
-
-                <!-- ================= USER FEEDBACK ================= -->
-                <div class="nav-lavel">User Feedback</div>
-                <div
-                  class="nav-item {% if current_url == 'user_feedbacks' %}active{% endif %}"
-                >
-                  <a href="{% url 'user_feedbacks' %}">
-                    <i class="ik ik-message-square"></i><span>Feedbacks</span>
-                  </a>
-                </div>
-                <div
-                  class="nav-item {% if current_url == 'user_sentiment' %}active{% endif %}"
-                >
-                  <a href="{% url 'user_sentiment' %}">
-                    <i class="ik ik-activity"></i
-                    ><span>Sentiment Analysis</span>
-                  </a>
-                </div>
-                <div
-                  class="nav-item {% if current_url == 'user_graph' %}active{% endif %}"
-                >
-                  <a href="{% url 'user_graph' %}">
-                    <i class="ik ik-pie-chart"></i><span>Feedback Graph</span>
-                  </a>
-                </div>
-              </nav>
-            </div>
-          </div>
-          {% endwith %}
+          {% endfor %}
         </div>
+        {% endif %}
 
-        {% block page_content %}{% endblock %}
+        <!-- Page Content -->
+        <div class="flex-grow-1">{% block page_content %}{% endblock %}</div>
 
-        <footer class="footer">
-          <div class="w-100 clearfix">
-            <span class="text-center text-sm-left d-md-inline-block"
-              >Smart Agriculture Farming</span
-            >
-            <span class="float-none float-sm-right mt-1 mt-sm-0 text-center"
-              >Administration dashboard</span
-            >
+        <!-- Footer -->
+        <footer class="app-footer py-3 px-3 px-md-4">
+          <div
+            class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2"
+          >
+            <span class="fw-semibold text-dark">Smart Agriculture Farming</span>
+            <span>Administration dashboard</span>
           </div>
         </footer>
       </div>
     </div>
+    {% endwith %}
 
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      window.jQuery ||
-        document.write(
-          '<script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"><\/script>',
-        );
+      document
+        .getElementById("navbar-fullscreen")
+        ?.addEventListener("click", function () {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.5/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/perfect-scrollbar@1.4.0/dist/perfect-scrollbar.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/screenfull@3.3.3/dist/screenfull.js"></script>
-    {% block plugin_scripts %}
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net@1.10.19/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs4@1.10.19/js/dataTables.bootstrap4.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive@2.2.3/js/dataTables.responsive.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs4@2.2.3/js/responsive.bootstrap4.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jvectormap@2.0.4/jquery-jvectormap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jvectormap@2.0.4/tests/assets/jquery-jvectormap-world-mill-en.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/moment.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4@5.1.2/build/js/tempusdominus-bootstrap-4.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/d3@5.7.0/dist/d3.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/c3@0.6.8/c3.min.js"></script>
-    <script src="{% static 'admin/js/tables.js' %}"></script>
-    <script src="{% static 'admin/js/widgets.js' %}"></script>
-    <script src="{% static 'admin/js/charts.js' %}"></script>
-    {% endblock %} {% block page_scripts %}{% endblock %}
-    <script src="{% static 'admin/dist/js/theme.min.js' %}"></script>
+
+    {% block plugin_scripts %}{% endblock %}
+    {% block page_scripts %}{% endblock %}
   </body>
 </html>
